@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araştırma Raporu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317212b'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h12' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f8fa;
+  --panel: #ffffff;
+  --ink: #17212b;
+  --ink-2: #4c5866;
+  --ink-3: #7a8592;
+  --rule: #dde2e8;
+  --rule-strong: #c4ccd5;
+  --wash: #eef1f4;
+  --focus: #2a78d6;
+  --mark: #fff1c2;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a;
+  --branch-1: #2a78d6; --branch-2: #8c7ae6; --branch-3: #e0a43b; --branch-4: #d9667b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --paper: #12161c; --panel: #181e26; --ink: #e8edf2; --ink-2: #b2bcc7; --ink-3: #8592a0;
+    --rule: #28313c; --rule-strong: #3a4552; --wash: #1d242d; --focus: #6da7ec; --mark: #4a3d12;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+    --branch-1: #3987e5; --branch-2: #9085e9; --branch-3: #c98500; --branch-4: #e66767;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #12161c; --panel: #181e26; --ink: #e8edf2; --ink-2: #b2bcc7; --ink-3: #8592a0;
+  --rule: #28313c; --rule-strong: #3a4552; --wash: #1d242d; --focus: #6da7ec; --mark: #4a3d12;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+  --branch-1: #3987e5; --branch-2: #9085e9; --branch-3: #c98500; --branch-4: #e66767;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 15px/1.55 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+
+/* Üst şerit */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.brand { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 17px; }
+.brand span { color: var(--ink-3); font-weight: 500; }
+.theme-btn { font: inherit; font-size: 13px; color: var(--ink-2); background: transparent; border: 1px solid var(--rule-strong);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.theme-btn:hover { background: var(--wash); }
+
+/* Açılış */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; padding: 56px 0 40px; align-items: start; }
+.hero > *, .charts > *, .kpis > * { min-width: 0; }
+.quote, .op, .cm p, .row .t { overflow-wrap: anywhere; }
+.hero h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; }
+.hero .lead { color: var(--ink-2); font-size: 17px; max-width: 46ch; margin: 18px 0 0; }
+.queries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.q { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule-strong); border-radius: 8px;
+  padding: 6px 12px; font-size: 13.5px; background: var(--panel); }
+.q i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.q b { font-weight: 600; }
+.q.off { opacity: .55; text-decoration: line-through; }
+.quote { border-left: 3px solid var(--s1); padding: 4px 0 4px 26px; }
+.quote blockquote { margin: 0; font: italic 400 clamp(19px, 1.9vw, 24px)/1.45 "Newsreader", Georgia, serif; }
+.quote .who { margin-top: 14px; color: var(--ink-2); font-size: 13.5px; }
+.quote .who a { color: var(--ink-2); }
+.quote .tag { color: var(--ink-3); font-size: 13px; margin-bottom: 10px; }
+
+/* KPI şeridi */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); }
+.kpi { padding: 22px 26px; }
+.kpi + .kpi { border-left: 1px solid var(--rule); }
+.kpi .v { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 38px; line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--ink-2); font-size: 14px; margin-top: 8px; }
+.kpi .d { color: var(--ink-3); font-size: 12.5px; margin-top: 2px; }
+
+/* Grafikler */
+section { padding: 44px 0 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.sec-head h2 { font-size: 24px; }
+.sec-head p { margin: 0; color: var(--ink-3); font-size: 13.5px; }
+.charts { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 22px 18px; min-width: 0; }
+.panel h3 { font-size: 16px; }
+.panel .sub { color: var(--ink-3); font-size: 13px; margin: 2px 0 14px; }
+.c-src { grid-column: span 5; } .c-time { grid-column: span 7; } .c-words { grid-column: span 12; }
+.canvas-box { position: relative; height: 240px; }
+.c-words .canvas-box { height: 420px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair > div { min-width: 0; }
+.pair .canvas-box { height: 200px; }
+.mini-t { font-size: 13px; color: var(--ink-2); font-weight: 500; margin-bottom: 4px; }
+.fallback { display: none; font-size: 13px; color: var(--ink-3); }
+.no-chart .fallback { display: block; }
+
+/* Paylaşılan bağlantılar */
+.links { list-style: none; margin: 0; padding: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; }
+.links li { padding: 12px 18px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; min-width: 0; }
+.links li:last-child { border-bottom: 0; }
+.links .lh { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.links .lh a { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.links .lm { color: var(--ink-3); font-size: 13px; }
+.links .lk { background: var(--wash); border-radius: 999px; padding: 2px 9px; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.links q { display: block; color: var(--ink-2); font-size: 13.5px; margin-top: 4px; padding-left: 10px; border-left: 2px solid var(--rule-strong); quotes: "“" "”"; }
+.links-more { margin-top: 10px; }
+
+/* Konu listesi */
+.tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.search { flex: 1 1 280px; position: relative; }
+.search input { width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule-strong);
+  border-radius: 10px; padding: 10px 14px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 13.5px; color: var(--ink-2); background: var(--panel); border: 1px solid var(--rule-strong);
+  border-radius: 999px; padding: 7px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.count { color: var(--ink-3); font-size: 13px; }
+.table { background: var(--panel); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.row, .thead { display: grid; grid-template-columns: minmax(0, 1fr) 130px 120px 90px 90px; gap: 12px; align-items: center; padding: 12px 18px; }
+.thead { background: var(--wash); border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); position: sticky; top: 0; }
+.thead button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.thead button[aria-sort="descending"]::after { content: " ▾"; }
+.thead button[aria-sort="ascending"]::after { content: " ▴"; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.thead .num button { text-align: right; width: 100%; }
+.item { border-bottom: 1px solid var(--rule); }
+.item:last-child { border-bottom: 0; }
+.row { cursor: pointer; }
+.row:hover { background: var(--wash); }
+.row .t { font-weight: 500; overflow-wrap: anywhere; }
+.row .t small { display: block; color: var(--ink-3); font-weight: 400; font-size: 12.5px; margin-top: 2px; }
+.src { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--ink-2); }
+.src i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.muted { color: var(--ink-2); font-size: 13.5px; }
+.detail { padding: 4px 18px 22px 18px; display: none; }
+.item.open .detail { display: block; }
+.item.open .row { background: var(--wash); }
+.op { max-width: 78ch; color: var(--ink-2); font-size: 14.5px; margin: 6px 0 16px; white-space: pre-line; }
+.cm { position: relative; padding: 6px 0 8px 16px; border-left: 2px solid var(--branch-1); max-width: 82ch; }
+.cm[data-d="1"] { margin-left: 22px; border-color: var(--branch-2); }
+.cm[data-d="2"] { margin-left: 44px; border-color: var(--branch-3); }
+.cm[data-d="3"] { margin-left: 66px; border-color: var(--branch-4); }
+.cm .h { font-size: 12.5px; color: var(--ink-3); }
+.cm .h b { color: var(--ink); font-weight: 600; }
+.cm p { margin: 2px 0 0; white-space: pre-line; font-size: 14.5px; }
+.cm + .cm { margin-top: 6px; }
+mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; }
+.open-link { display: inline-block; margin-top: 14px; font-size: 13.5px; color: var(--focus); }
+.empty { padding: 36px; text-align: center; color: var(--ink-2); }
+footer { color: var(--ink-3); font-size: 13px; padding: 40px 0 48px; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 36px; }
+  .c-src, .c-time { grid-column: span 12; }
+}
+@media (max-width: 680px) {
+  .wrap { padding: 0 16px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .kpi { padding: 16px 18px; } .kpi .v { font-size: 30px; }
+  .pair { grid-template-columns: 1fr; }
+  .row, .thead { grid-template-columns: minmax(0, 1fr) 70px; }
+  .row > :nth-child(2), .row > :nth-child(3), .row > :nth-child(4),
+  .thead > :nth-child(2), .thead > :nth-child(3), .thead > :nth-child(4) { display: none; }
+  .cm[data-d="1"] { margin-left: 12px; } .cm[data-d="2"] { margin-left: 24px; } .cm[data-d="3"] { margin-left: 36px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item.open .detail { animation: reveal .18s ease-out; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">Araştırma Derlemesi <span id="date"></span></div>
+  <button class="theme-btn" id="theme" type="button">Koyu tema</button>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1 id="headline"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="queries" id="queries"></div>
+    </div>
+    <figure class="quote" id="quote" style="margin:0"></figure>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <div class="sec-head"><h2>Veri nereden geldi</h2><p id="clean-note"></p></div>
+    <div class="charts">
+      <div class="panel c-src">
+        <h3>Kaynağa göre dağılım</h3>
+        <div class="sub">Her kaynaktan alınan konu ve yorum sayısı</div>
+        <div class="pair">
+          <div><div class="mini-t">Konu</div><div class="canvas-box"><canvas id="ch-topics" aria-label="Kaynağa göre konu sayısı"></canvas></div></div>
+          <div><div class="mini-t">Yorum</div><div class="canvas-box"><canvas id="ch-comments" aria-label="Kaynağa göre yorum sayısı"></canvas></div></div>
+        </div>
+        <div class="fallback" id="fb-src"></div>
+      </div>
+      <div class="panel c-time">
+        <h3>Konuların açıldığı tarih</h3>
+        <div class="sub" id="time-sub"></div>
+        <div class="legend" id="time-legend"></div>
+        <div class="canvas-box"><canvas id="ch-time" aria-label="Konuların zamana göre dağılımı"></canvas></div>
+      </div>
+      <div class="panel c-words">
+        <h3>En sık geçen kelimeler</h3>
+        <div class="sub">Başlık, konu metni ve tüm yorumlarda; Türkçe ve İngilizce dolgu kelimeleri çıkarıldı</div>
+        <div class="canvas-box"><canvas id="ch-words" aria-label="En sık geçen kelimeler"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="links-sec" hidden>
+    <div class="sec-head"><h2>Paylaşılan bağlantılar</h2><p id="links-note"></p></div>
+    <ul class="links" id="links"></ul>
+    <button class="chip links-more" id="links-more" type="button" hidden>Tümünü göster</button>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Konular</h2><p>Bir satıra tıklayınca konu metni ve en çok oy alan yorumlar açılır</p></div>
+    <div class="tools">
+      <div class="search"><input id="q" type="search" placeholder="Başlıkta veya yorumlarda ara" aria-label="Konularda ara"></div>
+      <div class="chips" id="chips"></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="table" role="table" aria-label="Konu listesi">
+      <div class="thead" role="row">
+        <div><button data-k="baslik" type="button">Başlık</button></div>
+        <div><button data-k="kaynak" type="button">Kaynak</button></div>
+        <div><button data-k="tarih" type="button">Tarih</button></div>
+        <div class="num"><button data-k="puan" type="button">Puan</button></div>
+        <div class="num"><button data-k="yorum" type="button" aria-sort="descending">Yorum</button></div>
+      </div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+
+<script>window.VERI = /*__VERI__*/;</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(() => {
+  const V = window.VERI;
+  const $ = (s) => document.querySelector(s);
+  const fmt = (n) => n.toLocaleString("tr-TR");
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const link = (u) => esc(/^https?:\/\//i.test(u || "") ? u : "#");     // yalnız http(s) bağlantıları
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const srcVar = (ad) => `var(--s${(V.kaynaklar.find((k) => k.ad === ad)?.renk ?? 0) + 1})`;
+  const srcCss = (ad) => css(`--s${(V.kaynaklar.find((k) => k.ad === ad)?.renk ?? 0) + 1}`);
+
+  // --- Tema ---
+  const root = document.documentElement, btn = $("#theme");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const label = () => (btn.textContent = isDark() ? "Açık tema" : "Koyu tema");
+  try { const t = localStorage.getItem("tema"); if (t) root.dataset.theme = t; } catch (e) {}
+  if (location.hash === "#koyu") root.dataset.theme = "dark";
+  if (location.hash === "#acik") root.dataset.theme = "light";
+  label();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("tema", root.dataset.theme); } catch (e) {}
+    label(); drawCharts();
+  });
+
+  // --- Açılış ---
+  $("#date").textContent = V.tarih;
+  if (V.ad) { $(".brand").firstChild.textContent = `${V.ad} · `; document.title = `${V.ad} · Araştırma Raporu`; }
+  const aktif = V.kaynaklar.filter((k) => k.durum === "tamam");
+  $("#headline").textContent = `${fmt(V.kpi.yorum)} yorum, ${fmt(V.kpi.konu)} konu, tek dosyada.`;
+  $("#lead").textContent = `${aktif.map((k) => k.ad).join(" ve ")} üzerindeki tartışmalar tek tek açılıp okundu; tekrarlar, silinmiş yorumlar ve bot mesajları ayıklandı. Ham metnin tamamı Word ve Markdown dosyasında.`;
+  $("#queries").innerHTML = V.kaynaklar.map((k) =>
+    `<span class="q${k.durum === "tamam" ? "" : " off"}" title="${k.durum === "tamam" ? "" : "Bu çalıştırmada erişilemedi"}"><i style="background:${srcVar(k.ad)}"></i><b>${esc(k.ad)}</b> ${esc(k.sorgu)}</span>`).join("");
+  if ((V.baglantilar || []).length) {
+    const L = V.baglantilar, kucuk = 12;
+    $("#links-sec").hidden = false;
+    $("#links-note").textContent = `${fmt(V.baglanti_sayisi)} farklı kanal, site ya da hesap. Kişi = kaç farklı kullanıcı paylaştı; aynı kanala giden farklı linkler birleştirildi.`;
+    const ciz = (n) => { $("#links").innerHTML = L.slice(0, n).map((d) => `<li><div class="lh"><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.ad)}</a>`
+      + `<span class="lk">${d.kisi} kişi · ${d.kez} kez</span><span class="lm">${d.konu.filter(Boolean).map((x) => "K-" + String(x).padStart(2, "0")).join(", ")}</span></div>`
+      + `<div class="lm">${esc(d.url)}</div>`
+      + (d.videolar || []).map((v) => `<div class="lm">▶ <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.baslik)}</a></div>`).join("") + d.cumle.map((c) => `<q>${esc(c)}</q>`).join("") + `</li>`).join(""); };
+    ciz(kucuk);
+    if (L.length > kucuk) { const b = $("#links-more"); b.hidden = false; b.onclick = () => { ciz(L.length); b.hidden = true; }; }
+  }
+  const Q = V.one_cikan;
+  if (Q) {
+    $("#quote").style.borderColor = srcVar(Q.kaynak);
+    $("#quote").innerHTML = `<div class="tag">Öne çıkan yorum</div><blockquote>“${esc(Q.metin)}”</blockquote>
+      <figcaption class="who">${esc(Q.yazar)}, ${Q.puan} ${Q.etiket.toLowerCase()} · <a href="${link(Q.url)}" target="_blank" rel="noopener">${esc(Q.baslik)}</a></figcaption>`;
+  }
+
+  // --- KPI ---
+  const K = V.kpi;
+  $("#kpis").innerHTML = [
+    [K.konu, "Konu", "içine girilip okundu"],
+    [K.yorum, "Yorum ve mesaj", "ağaç yapısıyla toplandı"],
+    [K.tekrar, "Elenen tekrar", `${fmt(K.tekrar_konu)} konu, ${fmt(K.tekrar_yorum)} yorum`],
+    [K.kaynak, "Taranan kaynak", `${fmt(K.sayfa)} sayfa okundu`],
+  ].map(([v, l, d]) => `<div class="kpi"><div class="v">${fmt(v)}</div><div class="l">${l}</div><div class="d">${d}</div></div>`).join("");
+  $("#clean-note").textContent = `Temizlenen: ${fmt(K.silinen)} silinmiş yorum, ${fmt(K.bot)} bot mesajı`;
+  $("#foot").textContent = `Oluşturulma: ${V.tarih_saat}. Kullanıcı adları ${V.maskeli ? "maskelendi" : "açık"}. Konu sınırı kaynak başına ${V.sinir}. ${(V.notlar || []).join(" ")}`;
+
+  // --- Grafikler ---
+  const charts = [];
+  const valueLabels = {
+    id: "valueLabels",
+    afterDatasetsDraw(chart, _a, opts) {
+      if (!opts || !opts.on) return;
+      const { ctx } = chart; ctx.save();
+      ctx.font = "500 12px 'IBM Plex Sans', sans-serif"; ctx.fillStyle = css("--ink-2");
+      const horiz = chart.options.indexAxis === "y";
+      const meta = chart.getDatasetMeta(chart.data.datasets.length - 1);
+      meta.data.forEach((bar, i) => {
+        let total = 0; chart.data.datasets.forEach((d) => (total += d.data[i] || 0));
+        if (!total) return;
+        const top = horiz ? bar : chart.getDatasetMeta(0).data[i];
+        if (horiz) { ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillText(fmt(total), bar.x + 6, bar.y); }
+        else { ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.fillText(fmt(total), top.x, Math.min(...chart.data.datasets.map((_, j) => chart.getDatasetMeta(j).data[i].y)) - 4); }
+      });
+      ctx.restore();
+    },
+  };
+  function base(horiz, stacked, max) {
+    if (horiz && max) max = Math.ceil(max * 1.22);
+    const grid = css("--rule"), tick = css("--ink-3");
+    return {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      indexAxis: horiz ? "y" : "x",
+      layout: { padding: { right: horiz ? 44 : 0, top: horiz ? 0 : 18 } },
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: false }, valueLabels: { on: true },
+        tooltip: { backgroundColor: css("--panel"), titleColor: css("--ink"), bodyColor: css("--ink-2"), borderColor: css("--rule-strong"),
+          borderWidth: 1, padding: 10, boxPadding: 4, usePointStyle: true,
+          titleFont: { family: "IBM Plex Sans", weight: "600" }, bodyFont: { family: "IBM Plex Sans" },
+          callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed[horiz ? "x" : "y"])}` } },
+      },
+      scales: {
+        x: { stacked, grid: { display: !horiz ? false : true, color: grid, drawTicks: false }, border: { display: false },
+             ticks: { color: tick, font: { family: "IBM Plex Sans", size: 12 }, display: !horiz || false }, ...(horiz && max ? { max } : {}) },
+        y: { stacked, grid: { display: !horiz, color: grid, drawTicks: false }, border: { display: false },
+             ticks: { color: horiz ? css("--ink-2") : tick, font: { family: "IBM Plex Sans", size: 12.5 }, padding: 8, autoSkip: !horiz }, beginAtZero: true },
+      },
+    };
+  }
+  const barStyle = (color) => ({ backgroundColor: color, hoverBackgroundColor: color, borderRadius: 4, borderSkipped: "start",
+    borderColor: css("--panel"), borderWidth: 0, maxBarThickness: 26, categoryPercentage: .8, barPercentage: .85 });
+
+  function drawCharts() {
+    if (!window.Chart) { document.querySelectorAll(".panel").forEach((p) => p.classList.add("no-chart")); return; }
+    charts.splice(0).forEach((c) => c.destroy());
+    const names = V.kaynaklar.map((k) => k.ad), cols = names.map(srcCss);
+    const single = (id, key, label) => charts.push(new Chart($(id), {
+      type: "bar",
+      data: { labels: names, datasets: [{ label, data: V.kaynaklar.map((k) => k[key]), ...barStyle(cols) }] },
+      options: base(true, false, Math.max(...V.kaynaklar.map((k) => k[key]))), plugins: [valueLabels],
+    }));
+    single("#ch-topics", "konu", "Konu");
+    single("#ch-comments", "yorum", "Yorum");
+
+    $("#time-sub").textContent = `${V.zaman.birim === "ay" ? "Aylık" : "Yıllık"} konu sayısı, kaynağa göre`;
+    const tNames = names.filter((n) => V.zaman.seri[n]);
+    $("#time-legend").innerHTML = tNames.length > 1 ? tNames.map((n) => `<span><i style="background:${srcVar(n)}"></i>${esc(n)}</span>`).join("") : "";
+    charts.push(new Chart($("#ch-time"), {
+      type: "bar",
+      data: { labels: V.zaman.etiketler, datasets: tNames.map((n) => ({ label: n, data: V.zaman.seri[n], ...barStyle(srcCss(n)),
+        borderWidth: { top: 2 }, borderSkipped: "start", borderRadius: { topLeft: 4, topRight: 4 }, borderColor: css("--panel") })) },
+      options: base(false, true), plugins: [valueLabels],
+    }));
+
+    charts.push(new Chart($("#ch-words"), {
+      type: "bar",
+      data: { labels: V.kelimeler.map((w) => w[0]), datasets: [{ label: "Geçme sayısı", data: V.kelimeler.map((w) => w[1]), ...barStyle(css("--s1")), maxBarThickness: 14 }] },
+      options: base(true, false, V.kelimeler.length ? V.kelimeler[0][1] : 0), plugins: [valueLabels],
+    }));
+  }
+  drawCharts();
+  if (document.fonts) document.fonts.ready.then(drawCharts);
+
+  // --- Konu listesi ---
+  let sortKey = "yorum", sortDir = -1, src = "Tümü", term = "";
+  const chips = ["Tümü", ...V.kaynaklar.filter((k) => k.konu).map((k) => k.ad)];
+  $("#chips").innerHTML = chips.map((c) => `<button class="chip" type="button" data-src="${esc(c)}" aria-pressed="${c === src}">${c === "Tümü" ? "" : `<i style="background:${srcVar(c)}"></i>`}${esc(c)}</button>`).join("");
+  $("#chips").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; src = b.dataset.src;
+    document.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); render(); });
+  document.querySelectorAll(".thead button").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.k; sortDir = k === sortKey ? -sortDir : (k === "baslik" || k === "kaynak" ? 1 : -1); sortKey = k;
+    document.querySelectorAll(".thead button").forEach((x) => x.removeAttribute("aria-sort"));
+    b.setAttribute("aria-sort", sortDir < 0 ? "descending" : "ascending"); render();
+  }));
+  let t; $("#q").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { term = e.target.value.trim().toLocaleLowerCase("tr"); render(); }, 120); });
+
+  const hl = (s) => {
+    let out = esc(s);
+    if (term.length > 1) { const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"); out = out.replace(re, (m) => `<mark>${m}</mark>`); }
+    return out;
+  };
+  const open = new Set();
+  function render() {
+    const list = V.konular.filter((k) => (src === "Tümü" || k.kaynak === src) &&
+      (!term || k.ara.includes(term))).sort((a, b) => {
+        const x = a[sortKey], y = b[sortKey];
+        return (typeof x === "string" ? x.localeCompare(y, "tr") : x - y) * sortDir;
+      });
+    $("#count").textContent = `${list.length} konu`;
+    $("#rows").innerHTML = list.length ? list.map((k) => `
+      <div class="item${open.has(k.no) ? " open" : ""}" data-no="${k.no}" role="rowgroup">
+        <div class="row" role="row" tabindex="0" aria-expanded="${open.has(k.no)}">
+          <div class="t">${hl(k.baslik)}<small>K-${String(k.no).padStart(2, "0")}</small></div>
+          <div class="src"><i style="background:${srcVar(k.kaynak)}"></i>${esc(k.kaynak)}</div>
+          <div class="muted">${esc(k.tarih_yazi)}</div>
+          <div class="num muted">${fmt(k.puan)}</div>
+          <div class="num">${fmt(k.yorum)}</div>
+        </div>
+        <div class="detail">
+          ${k.ozet ? `<div class="op">${hl(k.ozet)}</div>` : ""}
+          ${k.yorumlar.map((c) => `<div class="cm" data-d="${Math.min(c.d, 3)}"><div class="h"><b>${esc(c.yazar)}</b> · ${c.puan} ${esc(k.etiket.toLowerCase())}</div><p>${hl(c.metin)}</p></div>`).join("")}
+          <a class="open-link" href="${link(k.url)}" target="_blank" rel="noopener">Kaynakta aç (${fmt(k.yorum)} yorumun tamamı Word dosyasında)</a>
+        </div>
+      </div>`).join("") : `<div class="empty">Bu aramayla eşleşen konu yok. Aramayı kısaltmayı ya da kaynak filtresini “Tümü” yapmayı deneyin.</div>`;
+  }
+  $("#rows").addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    const row = e.target.closest(".row"); if (!row) return;
+    const it = row.parentElement, no = +it.dataset.no;
+    open.has(no) ? open.delete(no) : open.add(no);
+    it.classList.toggle("open"); row.setAttribute("aria-expanded", it.classList.contains("open"));
+  });
+  $("#rows").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("row")) { e.preventDefault(); e.target.click(); } });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  FORUM VE REDDIT ARAŞTIRMA ARACI — AYAR DOSYASI
+# ═══════════════════════════════════════════════════════════════════════════
+#  Bu dosya programın panelinden düzenlenir (ArastirmaAraci.exe → tarayıcıda açılan sayfa).
+#  Elle düzenlemeniz gerekmez. Panel her kayıttan önce bir önceki hâli ayarlar.yedek.yaml olarak saklar.
+#
+#  Elle düzenlemek isterseniz yazım kuralları:
+#   • Satır başındaki boşluklar önemlidir; aşağıdaki örneklerle hizalı yazın.
+#     Girinti için TAB değil, boşluk tuşunu kullanın.
+#   • "#" ile başlayan yazılar açıklamadır, program okumaz.
+#   • Türkçe karakter ya da boşluk içeren metinleri "çift tırnak" içine alın.
+#   • Liste yazımı: [kelime1, kelime2, "iki kelime"]
+#
+#  Yeni araştırma eklemek için: bir araştırmayı ("- ad:" satırından bir sonraki
+#  "- ad:" satırına kadar) kopyalayıp en alta yapıştırın, adını ve kelimelerini
+#  değiştirin. Araştırma sayısı sınırı yoktur.
+#  Yazım hatası olursa program hangi satırda olduğunu söyler.
+# ═══════════════════════════════════════════════════════════════════════════
+
+genel:
+  cikti_klasoru: "Sonuçlar"     # sonuçların kaydedileceği klasör (tam yol da olur, ör. "D:/Araştırmalar")
+  kullanici_maskele: true       # true: kullanıcı adları "Kullanıcı 1, 2…" olur | false: gerçek adlar görünür
+  parca_karakter: 300000        # büyük derleme bu boyutta bölümlere ayrılır (yapay zekâ aracına sığsın diye)
+
+arastirmalar:
+
+  # ─── 1) Türkçe Reddit ─────────────────────────────────────────────────────
+  - ad: "Trading - r/Yatirim"
+    aktif: true                         # false: "Hepsini çalıştır"a dahil edilmez
+    sorgular: ["trading", "borsa", "hisse"]   # her biri ayrı aranır, sonuçlar birleşir, tekrarlar elenir
+    kaynaklar:
+      reddit: [Yatirim]                 # subreddit adları (başına r/ yazmadan), birden fazla olabilir
+      # hackernews: true                # Hacker News'te de ara (global, İngilizce)
+    konu_sayisi: 30                     # HER KAYNAKTAN en fazla kaç konu alınsın (ör. 50, 200)
+    haric: []                           # başlığında/metninde bu kelimeler geçen konular alınmaz
+    min_yorum: 5                        # en az bu kadar yorumu olan konular (0 = filtre yok)
+    tarih: ""                           # boş = tüm zamanlar | "son 6 ay" | "son 30 gün" | "01.01.2025 - 30.06.2025"
+    siralama: alaka                     # alaka | yorum | tarih  (konular hangi ölçüte göre seçilsin)
+
+  # ─── 2) İngilizce Reddit ──────────────────────────────────────────────────
+  - ad: "Day trading stratejileri"
+    sorgular: ["trading strategy", "backtest", "setup"]
+    kaynaklar:
+      reddit: [Daytrading]
+    konu_sayisi: 30
+    haric: [crypto, meme]
+    min_yorum: 10
+    tarih: "son 1 yıl"
+    siralama: yorum
+
+  # ─── 3) Türk forumları ────────────────────────────────────────────────────
+  - ad: "Laptop önerileri"
+    sorgular: ["laptop önerisi", "laptop tavsiye"]
+    kaynaklar:
+      forumlar:                         # forumun BÖLÜM adresi (tarayıcının adres çubuğundan kopyalayın)
+        - https://techolay.net/sosyal/bolum/dizustu-bilgisayarlar.65/
+        - https://www.technopat.net/sosyal/bolum/dizustu-bilgisayarlar.29/
+        - https://forum.donanimhaber.com/notebook-ultrabook-oyuncu-dizustu-tavsiye-bolumu--f2035
+    # Arama yapılamayan forumlarda (ör. Techolay, DonanımHaber) başlığında bu kelimelerden biri geçen konular da alınır.
+    # İpucu: sorgular: ["*"] yazılırsa forum bölümündeki TÜM konular alınır (başlığa bakılmaz).
+    forum_kelimeleri: [öneri, tavsiye, hangi, alınır, mantıklı]
+    konu_sayisi: 30
+    haric: [bios, driver, sürücü, linux]
+    min_yorum: 5
+    tarih: "son 6 ay"
+    siralama: yorum
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  TAKİPLER — kaynakları sürekli izler, her taramada YALNIZCA YENİLERİ yazar
+# ═══════════════════════════════════════════════════════════════════════════
+#  • İlk tarama bir başlangıç noktası koyar ("baslangic", ör. son 1 gün); eski konular alınmaz.
+#  • Sonraki her tarama yalnızca bir önceki taramadan bu yana gelen yeni konu ve yorumları alır.
+#    Bilgisayar kapalı kaldıysa açılıştaki ilk tarama aradaki her şeyi tamamlar.
+#  • Kelimeye uyan HER yeni konu (tüm yorumlarıyla) ve metninde kelime geçen HER yeni yorum alınır.
+#    Dosyaya girmiş bir konuya sonradan gelen yorumlar da sonraki taramalarda ayrıca gelir.
+#  • Her tarama ayrı bir .md dosyası yazar; en çok yorumlu kayıt en üsttedir. Yeni bir şey yoksa dosya yazılmaz.
+#  • Panelden "Şimdi tara" ile ya da Otomatik takip ile (ör. 3 saatte bir, program kapalıyken de) çalışır.
+
+takipler:
+
+  - ad: "Borsa takibi"
+    aktif: true                         # false yazılırsa taranmaz
+    sorgular: ["borsa", "hisse"]        # konu başlığında/metninde ya da yorumda geçmesi aranan kelimeler
+    kaynaklar:
+      reddit: [Yatirim]
+      # forumlar:                       # forum bölüm adresleri de eklenebilir (araştırmalardaki gibi)
+      #   - https://www.technopat.net/sosyal/bolum/dizustu-bilgisayarlar.29/
+    # forum_kelimeleri: [öneri, tavsiye]   # forumlarda başlığında bunlar geçen yeni konular da alınır
+    haric: []                           # bu kelimeleri içeren konu/yorumlar alınmaz
+    min_yorum: 0                        # 0 = her yeni konu hemen girer | ör. 5: konu 5 yoruma ulaştığı taramada (bir kez) girer
+    baslangic: "son 1 gün"              # yalnızca İLK taramada ne kadar geriye bakılsın ("son 12 saat", "son 3 gün"...)
+    # klasor: "D:/Takip/Borsa"          # dosyaların kaydedileceği klasör (boşsa: Sonuçlar/Takip/<takip adı>)

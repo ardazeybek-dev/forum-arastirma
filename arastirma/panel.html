@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum Araştırma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ef4444' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0a0a; --side:#0e0e0e; --card:#131313; --card2:#1a1a1a; --hover:#1f1f1f; --line:#242424; --line2:#2e2e2e;
+  --text:#ededed; --muted:#a3a3a3; --dim:#6b6b6b; --brand:#ef4444; --blue:#3b82f6; --blue2:#60a5fa;
+  --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; --inv:#fafafa; --invtext:#0a0a0a; --grid:#222;
+  --shadow:0 10px 40px rgba(0,0,0,.45);
+}
+:root[data-tema="acik"]{
+  --bg:#fafafa; --side:#ffffff; --card:#ffffff; --card2:#f5f5f5; --hover:#f0f0f0; --line:#e7e7e7; --line2:#dcdcdc;
+  --text:#111; --muted:#555; --dim:#8a8a8a; --inv:#111; --invtext:#fff; --grid:#ececec; --shadow:0 10px 40px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:13.5px/1.5 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.i{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+
+/* yerleşim */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:14px 10px;overflow:auto}
+.marka{display:flex;align-items:center;gap:10px;padding:6px 8px 18px}
+.marka .lg{width:34px;height:34px;border-radius:9px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:var(--brand)}
+.marka .lg svg{width:20px;height:20px}
+.marka b{display:block;color:var(--brand);font-size:14px;font-weight:650;letter-spacing:-.01em}
+.marka small{display:block;color:var(--muted);font-size:11.5px}
+.bolum{color:var(--dim);font-size:11.5px;font-weight:500;padding:14px 10px 6px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:7px 10px;border-radius:7px;text-align:left;color:var(--text)}
+.nav:hover{background:var(--hover)}
+.nav.on{background:var(--card2);color:var(--brand)}
+.nav .say{margin-left:auto;color:var(--dim);font-size:11.5px}
+.kaynak{display:flex;align-items:center;gap:8px;padding:5px 10px;color:var(--muted)}
+.kaynak .rz{margin-left:auto;flex:none;padding:1px 7px;font-size:10.5px}
+.kaynak.tikla{cursor:pointer;border-radius:8px}
+.kaynak.tikla:hover{background:var(--hover,rgba(127,127,127,.12));color:var(--text)}
+.yan-alt{margin-top:auto;padding:14px 10px 4px;color:var(--dim);font-size:11.5px;line-height:1.45}
+.icerik{min-width:0;display:flex;flex-direction:column}
+.ust{height:52px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 20px;position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5}
+.ust .yol{font-weight:600;font-size:13px}
+.ust .sag{margin-left:auto;display:flex;gap:4px}
+.ikon-btn{border:0;background:none;width:32px;height:32px;border-radius:7px;display:grid;place-items:center;color:var(--muted)}
+.ikon-btn:hover{background:var(--hover);color:var(--text)}
+main{padding:26px 28px 110px;max-width:1600px;width:100%}
+
+/* başlık */
+.baslik{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.baslik h1{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:0}
+.baslik p{color:var(--muted);margin:3px 0 0}
+.baslik .eylem{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.geri{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;margin-bottom:10px;font-size:12.5px;border:0;background:none;padding:0}
+.geri:hover{color:var(--text)}
+
+/* butonlar */
+.btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--line2);background:var(--card);color:var(--text);font-weight:550;font-size:12.5px;white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--hover)}
+.btn.ana{background:var(--inv);color:var(--invtext);border-color:var(--inv)}
+.btn.ana:hover{opacity:.9}
+.btn.mavi{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.mavi:hover{opacity:.92}
+.btn.sade{border-color:transparent;background:none}
+.btn.sade:hover{background:var(--hover)}
+.btn.tehlike{color:var(--err)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.k{height:28px;padding:0 10px;font-size:12px}
+
+/* kart */
+.kart{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.kpi .kart{padding:14px 16px}
+.kpi .e{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12.5px}
+.kpi .e svg{width:14px;height:14px}
+.kpi .d{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px}
+.kpi .a{color:var(--muted);font-size:11.5px}
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.izgara.g3{grid-template-columns:2fr 1fr}
+.blok{padding:16px 18px}
+.blok h2{font-size:14px;font-weight:650;margin:0}
+.blok .alt{color:var(--muted);font-size:12px;margin:2px 0 12px}
+.blok-bas{display:flex;align-items:flex-start;gap:10px}
+.blok-bas .sag{margin-left:auto;display:flex;gap:6px}
+
+/* rozet */
+.rz{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.rz.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent);background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.rz.uy{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent);background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.rz.hata{color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,transparent);background:color-mix(in srgb,var(--err) 8%,transparent)}
+.rz.dolu{background:var(--inv);color:var(--invtext);border-color:var(--inv)}
+.rz svg{width:12px;height:12px}
+
+/* liste satırları */
+.satir{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.satir:last-child{border-bottom:0}
+.satir .ad{font-weight:600}
+.satir .ac{color:var(--muted);font-size:12px}
+.satir .sag{margin-left:auto;display:flex;align-items:center;gap:10px}
+.ilerleme{width:150px;height:4px;border-radius:99px;background:var(--line2);overflow:hidden}
+.ilerleme i{display:block;height:100%;background:var(--text)}
+.kayit{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;margin-bottom:10px}
+.kayit.pasif{opacity:.55}
+.kayit .gv{flex:1;min-width:0}
+.kayit .ad{font-weight:650;font-size:14px;display:flex;align-items:center;gap:8px}
+.kayit .ac{color:var(--muted);font-size:12.5px;margin-top:2px}
+.cipler{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 9px;border-radius:6px;background:var(--card2);border:1px solid var(--line)}
+.cip.k{color:var(--muted)}
+.cip svg{width:12px;height:12px}
+.kayit .ey{display:flex;gap:6px}
+
+/* hızlı başlat */
+.hizli{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;margin-bottom:12px}
+.hizli svg{color:var(--dim)}
+.hizli input{flex:1;border:0;background:none;outline:0;height:30px;min-width:0}
+.hizli input::placeholder{color:var(--dim)}
+
+/* tablo */
+table{width:100%;border-collapse:collapse}
+th{color:var(--dim);font-weight:500;font-size:11.5px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--hover)}
+.sagda{text-align:right}
+.tikla{cursor:pointer}
+
+/* sekmeler */
+.sekme{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:12px}
+.sekme button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);padding:5px 11px;border-radius:6px;font-size:12.5px}
+.sekme button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.sekme svg{width:14px;height:14px}
+
+/* dosya kartı */
+.dosya{display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;border-color:color-mix(in srgb,var(--ok) 25%,var(--line));background:color-mix(in srgb,var(--ok) 4%,var(--card))}
+.dosya>svg{color:var(--ok);width:20px;height:20px}
+.dosya b{display:block;font-size:13px}
+.dosya small{color:var(--muted);font-size:11.5px}
+.dosya .sag{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* form */
+.form-kart{padding:0;overflow:hidden}
+.fbol{padding:18px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:220px 1fr;gap:20px}
+.fbol:last-of-type{border-bottom:0}
+.fbol .fb h3{font-size:13.5px;margin:0 0 3px;font-weight:650}
+.fbol .fb p{color:var(--muted);font-size:12px;margin:0}
+.alanlar{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.alan{display:flex;flex-direction:column;gap:6px}
+.alan.t{grid-column:1/-1}
+.alan>label{font-weight:600;font-size:12.5px}
+.alan .ip{color:var(--dim);font-size:11.5px}
+.gir,select.gir{height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--line2);background:var(--bg);outline:0;width:100%}
+.gir:focus,.chips:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:38px;padding:5px 7px;border-radius:7px;border:1px solid var(--line2);background:var(--bg);cursor:text}
+.chips input{flex:1;min-width:160px;border:0;outline:0;background:none;height:26px}
+.chips input::placeholder{color:var(--dim)}
+.chips .c{display:inline-flex;align-items:center;gap:4px;background:var(--card2);border:1px solid var(--line2);border-radius:5px;padding:1px 4px 1px 8px;font-size:12.5px;max-width:100%}
+.chips .c span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips .c button{border:0;background:none;color:var(--dim);width:18px;height:18px;border-radius:4px;display:grid;place-items:center;padding:0}
+.chips .c button:hover{background:var(--hover);color:var(--text)}
+.chips .c svg{width:12px;height:12px}
+.anahtar{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;height:34px}
+.anahtar input{appearance:none;width:34px;height:20px;border-radius:99px;background:var(--line2);position:relative;margin:0;cursor:pointer;transition:.15s}
+.anahtar input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.anahtar input:checked{background:var(--ok)}
+.anahtar input:checked::after{left:16px}
+.form-alt{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;background:var(--card2);border-top:1px solid var(--line)}
+.secim{display:flex;gap:6px;flex-wrap:wrap}
+.secim label{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:7px;border:1px solid var(--line2);cursor:pointer;font-size:12.5px;color:var(--muted)}
+.secim input{display:none}
+.secim input:checked+span{color:var(--text)}
+.secim label:has(input:checked){border-color:var(--text);color:var(--text);background:var(--card2)}
+
+/* kaynak kartları */
+.kgrup{margin-bottom:8px;border:1px solid var(--line);border-radius:9px;padding:0 12px}
+.kgrup[open]{padding-bottom:12px}
+.kgrup summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 0;list-style:none}
+.kgrup summary::-webkit-details-marker{display:none}
+.kgrup summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);transition:.15s;margin:0 2px}
+.kgrup[open] summary::before{transform:rotate(45deg)}
+.kgrup summary b{font-size:12.5px;font-weight:600}
+.kgrup summary .ks{margin-left:auto;color:var(--dim);font-size:11.5px}
+.kgrup summary em{font-style:normal;color:var(--blue2)}
+.kkartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.kk{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line2);border-radius:8px;cursor:pointer;background:var(--bg);user-select:none}
+.kk:hover{border-color:var(--muted)}
+.kk input{display:none}
+.kk .kut{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--dim);flex:none;display:grid;place-items:center}
+.kk .kut svg{width:12px;height:12px;stroke-width:3;opacity:0}
+.kk:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.kk:has(input:checked) .kut{background:var(--blue);border-color:var(--blue);color:#fff}
+.kk:has(input:checked) .kut svg{opacity:1}
+.kk span.m{min-width:0}
+.kk span.m b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kk span.m small{display:block;color:var(--dim);font-size:11px}
+.tahmin{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:4px}
+details.ek{border:1px dashed var(--line2);border-radius:8px;padding:10px 12px;margin-top:4px}
+details.ek summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:600}
+details.ek summary small{color:var(--muted);font-weight:400;margin-left:6px}
+details.ek .alanlar{margin-top:12px}
+
+/* grafik */
+.grafik svg{display:block;width:100%;height:auto;overflow:visible}
+.grafik text{fill:var(--muted);font-size:11px;font-family:inherit}
+.grafik .g{stroke:var(--grid);stroke-dasharray:3 3}
+.grafik .c{fill:var(--blue)}
+.grafik .c:hover{fill:var(--blue2)}
+.bos{color:var(--muted);text-align:center;padding:34px 20px;border:1px dashed var(--line2);border-radius:10px;font-size:12.5px}
+.bos svg{width:22px;height:22px;color:var(--dim);display:block;margin:0 auto 8px}
+
+/* günlük */
+.gunluk{background:#070707;color:#d4d4d4;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:440px;overflow:auto;font:12px/1.6 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.gunluk .s{color:#5c5c5c;margin-right:10px}
+.gunluk .WARNING{color:#f5b041}.gunluk .ERROR{color:#ff7a7a}
+.metin{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px;max-height:640px;overflow:auto;font:12.5px/1.6 "Cascadia Mono",Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+
+/* uyarılar */
+.not{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:9px;border:1px solid var(--line2);background:var(--card);margin-bottom:12px;font-size:12.5px}
+.not svg{margin-top:1px}
+.not.uy{border-color:color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 7%,var(--card))}
+.not.uy svg{color:var(--warn)}
+.not.hata{border-color:color-mix(in srgb,var(--err) 40%,transparent);background:color-mix(in srgb,var(--err) 7%,var(--card))}
+.not.hata svg{color:var(--err)}
+.not.ok{border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 7%,var(--card))}
+.not.ok svg{color:var(--ok)}
+
+/* iş çubuğu, bildirim, modal */
+.is{position:fixed;right:20px;bottom:20px;width:380px;max-width:calc(100vw - 40px);padding:12px 14px;display:none;gap:12px;align-items:center;box-shadow:var(--shadow);z-index:20}
+.is.gor{display:flex}
+.don{width:16px;height:16px;border-radius:50%;border:2px solid var(--line2);border-top-color:var(--blue);animation:d 0.9s linear infinite;flex:none}
+@keyframes d{to{transform:rotate(360deg)}}
+.is .m{min-width:0;flex:1}
+.is .m b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.is .m small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tost{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 14px;display:none;align-items:center;gap:8px;box-shadow:var(--shadow);z-index:40;max-width:min(560px,calc(100vw - 32px))}
+.tost.gor{display:flex}
+.tost svg{color:var(--ok)}
+.tost.hata svg{color:var(--err)}
+.perde{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:20px}
+.perde.gor{display:grid}
+.modal{width:420px;max-width:100%;padding:20px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 6px;font-size:15px}
+.modal p{margin:0 0 18px;color:var(--muted)}
+.modal .ey{display:flex;gap:8px;justify-content:flex-end}
+
+@media (max-width:1000px){.izgara,.izgara.g3{grid-template-columns:1fr}.fbol{grid-template-columns:1fr}}
+/* dar ekranda geniş tablo kartın içinde kayar, düğmeler alt satıra iner (sayfa yana kaymasın) */
+.kart:has(>table){overflow-x:auto}
+@media (max-width:760px){.blok-bas{flex-wrap:wrap}.blok-bas .sag{flex-wrap:wrap;margin-left:0}}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto}main{padding:18px 16px 110px}.alanlar{grid-template-columns:1fr}.baslik{flex-direction:column}.baslik .eylem{margin-left:0;justify-content:flex-start}}
+
+/* başlarken + tanıtım turu */
+.baslarken{padding:18px 20px;margin-bottom:16px;border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+.baslarken h2{margin:0 0 4px;font-size:15px}
+.baslarken .alt{color:var(--muted);margin-bottom:14px}
+.adimlar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.adimlar>div{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:12px}
+.adimlar .no{flex:none;width:24px;height:24px;border-radius:99px;display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:700;font-size:12px}
+.adimlar b{display:block;margin-bottom:2px}
+.adimlar small{color:var(--muted);font-size:12px;line-height:1.45}
+@media (max-width:760px){.adimlar{grid-template-columns:1fr}}
+.tur{position:fixed;inset:0;z-index:60;display:none}
+.tur.gor{display:block}
+.tur-isik{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:2px solid var(--brand);outline-offset:2px;transition:all .28s ease;pointer-events:none}
+.tur-isik.yok{width:0!important;height:0!important;left:50%!important;top:40%!important;outline:0}
+.tur-kart{position:fixed;width:340px;max-width:calc(100vw - 32px);padding:16px 18px 14px;box-shadow:var(--shadow);transition:top .28s ease,left .28s ease}
+.tur-kart .ust-s{display:flex;align-items:center;gap:8px;color:var(--brand);font-size:11.5px;font-weight:650;margin-bottom:6px}
+.tur-kart h3{margin:0 0 6px;font-size:15px}
+.tur-kart p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.tur-kart .ey{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tur-kart .ey .bos-a{flex:1}
+.tur-kapat{margin-top:10px;font-size:11.5px;text-align:right}.tur-kapat a{color:var(--dim)}
+/* küçük sürprizler */
+.surpriz{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.55)}
+.surpriz.gor{display:grid}
+.surpriz canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.surpriz .modal{position:relative;text-align:center;width:440px}
+.surpriz .modal .em{font-size:38px;line-height:1;margin-bottom:10px}
+.surpriz .modal p{margin:0 0 10px;line-height:1.6}
+.surpriz .modal .imza{color:var(--dim);font-size:12px;margin:14px 0 16px}
+.surpriz.matrix{background:#000}
+.btn.yumurta{font-weight:500;color:var(--muted)}
+.btn.yumurta.parla{animation:parla 1.1s ease-in-out 3}
+@keyframes parla{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 0 5px rgba(245,158,11,.45);color:var(--text)}}
+.yliste{list-style:none;margin:6px 0 14px;padding:0;text-align:left}
+.yliste li{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px solid var(--line)}
+.yliste li:last-child{border-bottom:0}
+.yliste .ye{font-size:20px;line-height:1.2;width:28px;text-align:center;flex:none;margin:0}
+.yliste small{display:block;color:var(--dim)}
+.yliste li.kapali b{color:var(--dim)}
+.fincan{position:relative;font-size:54px;line-height:1;margin:6px auto 12px;width:64px}
+.fincan i{position:absolute;bottom:52px;width:6px;height:22px;border-radius:6px;background:var(--dim);opacity:0;filter:blur(1px);animation:buhar 2.4s ease-in infinite}
+.fincan i:nth-child(1){left:18px}.fincan i:nth-child(2){left:29px;animation-delay:.8s}.fincan i:nth-child(3){left:40px;animation-delay:1.6s}
+@keyframes buhar{0%{transform:translateY(8px) scaleY(.6);opacity:0}30%{opacity:.55}100%{transform:translateY(-26px) scaleY(1.2);opacity:0}}
+html.disko body{animation:disko 1.1s linear infinite}
+@keyframes disko{from{filter:hue-rotate(0deg) saturate(1.6)}to{filter:hue-rotate(360deg) saturate(1.6)}}
+.surpriz.matrix .yazi{position:relative;background:rgba(0,0,0,.82);padding:18px 26px;border-radius:12px;box-shadow:0 0 40px 20px rgba(0,0,0,.82);font:600 clamp(22px,5vw,46px)/1.2 Consolas,"Cascadia Mono",monospace;color:#4ade80;text-align:center;text-shadow:0 0 12px #22c55e}
+.surpriz.matrix .yazi small{display:block;font-size:max(.42em,15px);font-weight:400;color:#bbf7d0;margin-top:14px;min-height:1.4em}
+.tur-nokta{display:flex;gap:4px}
+.tur-nokta i{width:6px;height:6px;border-radius:99px;background:var(--line2)}
+.tur-nokta i.on{background:var(--brand);width:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="marka"><div class="lg" data-i="logo"></div><div><b>Forum Araştırma</b><small>sorgu → konular → tek dosya</small></div></div>
+    <div class="bolum">Araştırma</div>
+    <button class="nav" data-git="genel"><span data-i="panel"></span>Genel bakış</button>
+    <button class="nav" data-git="yeni"><span data-i="arti"></span>Yeni araştırma</button>
+    <button class="nav" data-git="arastirmalar"><span data-i="liste"></span>Araştırmalar<span class="say" id="n-ar"></span></button>
+    <button class="nav" data-git="raporlar"><span data-i="dosya"></span>Raporlar<span class="say" id="n-rp"></span></button>
+    <div class="bolum">Takip</div>
+    <button class="nav" data-git="takipler"><span data-i="zil"></span>Takipler<span class="say" id="n-tk"></span></button>
+    <button class="nav" data-git="otomatik"><span data-i="saat"></span>Otomatik takip<span class="say" id="n-oto"></span></button>
+    <div class="bolum">Sistem</div>
+    <button class="nav" data-git="etkinlik"><span data-i="etkinlik"></span>Etkinlik</button>
+    <button class="nav" data-git="ayarlar"><span data-i="ayar"></span>Ayarlar</button>
+    <div class="bolum">Kaynaklar</div>
+    <div id="kaynaklar"></div>
+    <div class="yan-alt">Yapay zekâ entegrasyonu yok. Çıktıyı kendi aracınıza yapıştırın.</div>
+  </aside>
+  <div class="icerik">
+    <div class="ust"><button class="ikon-btn" id="geri-ust" title="Geri" style="display:none" data-i="geri"></button><div class="yol" id="yol"></div>
+      <div class="sag"><button class="ikon-btn" id="yardim" title="Tanıtım turu: program nasıl kullanılır" data-i="soru"></button><button class="ikon-btn" id="tema" title="Açık / koyu tema" data-i="gunes"></button><button class="ikon-btn" id="kapat" title="Programı kapat" data-i="guc"></button></div></div>
+    <main id="ana"></main>
+  </div>
+</div>
+
+<div class="kart is" id="is"><div class="don" id="is-don"></div><span id="is-ik" style="display:none"></span><div class="m"><b id="is-b"></b><small id="is-s"></small></div><button class="btn k" data-git="etkinlik">Ayrıntı</button></div>
+<div class="kart tost" id="tost"><span id="tost-i"></span><span id="tost-m"></span></div>
+<div class="perde" id="perde"><div class="kart modal"><h3 id="md-b"></h3><p id="md-m"></p><div class="ey"><button class="btn" id="md-h">Vazgeç</button><button class="btn ana" id="md-e">Tamam</button></div></div></div>
+<div class="tur" id="tur"><div class="tur-isik" id="tur-isik"></div><div class="kart tur-kart" id="tur-kart" role="dialog" aria-live="polite"></div></div>
+<div class="surpriz" id="surpriz"></div>
+<div class="perde" id="kopuk"><div class="kart modal"><h3>Program kapalı</h3><p>Paneli kullanmak için masaüstündeki <b>ArastirmaAraci</b> uygulamasına çift tıklayın; panel yeniden açılır.<br><br>Otomatik takip kuruluysa program kapalıyken de çalışmaya devam eder.</p></div></div>
+
+<script>
+"use strict";
+/* ---------- ikonlar ---------- */
+const IK = {
+  logo:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  panel:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  arti:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/>',
+  artiyalin:'<path d="M5 12h14M12 5v14"/>',
+  liste:'<path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/>',
+  dosya:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M16 13H8M16 17H8M10 9H8"/>',
+  zil:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  saat:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  etkinlik:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  ayar:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  oynat:'<path d="M6 4l14 8-14 8z"/>',
+  yenile:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  indir:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
+  kopya:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  goz:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  klasor:'<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2z"/>',
+  ara:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',
+  yorum:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  katman:'<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
+  sure:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/>',
+  sil:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  kalem:'<path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+  geri:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  gunes:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+  guc:'<path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/>',
+  baglanti:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  sohbet:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
+  dis:'<path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  tamam:'<circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/>',
+  tamam2:'<path d="M20 6L9 17l-5-5"/>',
+  uyari:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+  kapat:'<path d="M18 6L6 18M6 6l12 12"/>',
+  sag:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  filtre:'<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
+  soru:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+  dunya:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/>',
+};
+const ik = (n, s) => `<svg class="i" viewBox="0 0 24 24"${s ? ` style="width:${s}px;height:${s}px"` : ""}>${IK[n] || ""}</svg>`;
+const ikonla = (kok = document) => kok.querySelectorAll("[data-i]").forEach(e => { if (!e.dataset.ok) { e.insertAdjacentHTML("afterbegin", ik(e.dataset.i)); e.dataset.ok = 1; } });
+
+/* ---------- yardımcılar ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sayi = n => Number(n || 0).toLocaleString("tr-TR");
+const kisa = n => n >= 1e6 ? (n/1e6).toLocaleString("tr-TR",{maximumFractionDigits:1}) + " milyon" : n >= 1e4 ? (n/1e3).toLocaleString("tr-TR",{maximumFractionDigits:1}) + " bin" : sayi(n);
+const AY = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+const tarih = t => { if (!t) return "—"; const d = new Date(t*1000); return `${String(d.getDate()).padStart(2,"0")} ${AY[d.getMonth()]} ${d.getFullYear()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
+const gun = t => { if (!t) return "—"; const d = new Date(t*1000); return `${String(d.getDate()).padStart(2,"0")} ${AY[d.getMonth()]} ${d.getFullYear()}`; };
+const once = t => { if (!t) return ""; const s = Date.now()/1000 - t; if (s < 60) return "az önce"; if (s < 3600) return Math.round(s/60) + " dk önce"; if (s < 86400) return Math.round(s/3600) + " sa önce"; return Math.round(s/86400) + " gün önce"; };
+const sure = s => s == null ? "—" : s >= 3600 ? `${Math.floor(s/3600)} sa ${Math.round(s%3600/60)} dk` : s >= 60 ? `${Math.floor(s/60)} dk ${s%60} sn` : `${s} sn`;
+const host = u => { try { return new URL(/^https?:/.test(u) ? u : "https://" + u).hostname.replace(/^www\./, ""); } catch { return u; } };
+const SITE = {"technopat.net":"Technopat","techolay.net":"Techolay","forum.donanimhaber.com":"DonanımHaber","donanimhaber.com":"DonanımHaber","forum.shiftdelete.net":"ShiftDelete",
+  "tpc.net.tr":"TPC","forumfiber.com":"ForumFiber","forums.macrumors.com":"MacRumors","forums.hardwarezone.com.sg":"HardwareZone",
+  "sevenforums.com":"SevenForums","iphoneforums.net":"iPhoneForums","windows11forums.com":"Windows11Forums",
+  "windows10forums.com":"Windows10Forums","malwaretips.com":"MalwareTips","thewindowsforum.com":"TheWindowsForum"};
+const siteAdi = u => SITE[host(u)] || host(u);
+// Bölüm değil tek bir konunun adresi mi (XenForo /konu/…123/, /threads/…123/; DonanımHaber …--123 ya da …--123-5)
+const konuAdresi = u => /\/(konu|threads)\/[^\/]*\.\d+(\/|$)/i.test(u) || /donanimhaber\.com\/[^\/?#]+--\d+(-\d+)?\/?([?#].*)?$/i.test(u);
+// Konu adresinden okunur ad (klasör adı da olur, ":" yok): aynı siteden ikinci konu "DonanımHaber" adıyla çakışıp
+// "Bu adla başka bir kayıt var" diyordu
+const konuAdi = u => { let d = u; try { d = decodeURIComponent(u); } catch {} const m = d.match(/\/(?:konu|threads)\/([^\/]*?)\.\d+(?:\/|$)|donanimhaber\.com\/([^\/?#]+?)--\d+/i);
+  const s = m ? (m[1] || m[2] || "").replace(/[-_]+/g, " ").trim() : ""; return siteAdi(u) + " konusu · " + (s.length > 50 ? s.slice(0, 50).trim() + "…" : s || "?"); };
+// Forum başlığından kopyalanan "[ANA KONU]" gibi etiketler aranacak kelimeye karışmasın
+const etiketsiz = s => s.replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
+const sorgulari = o => (o.sorgular || (o.sorgu ? [o.sorgu] : [])).filter(Boolean);
+
+/* ---------- durum ---------- */
+let D = null, SON = null, OTO = null, IS = {calisiyor:false}, LOG = [], LOGN = 0;
+let SAYFA = "genel", PARAM = null;
+
+async function api(yol, veri) {
+  const ayar = veri === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(veri)};
+  let r;
+  try { r = await fetch(yol, ayar); } catch (e) { kopuk(true); throw e; }
+  kopuk(false);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.hata || "Beklenmeyen bir hata oluştu.");
+  return j;
+}
+let KOPUK = false;
+function kopuk(v) { if (v !== KOPUK) { KOPUK = v; $("#kopuk").classList.toggle("gor", v); if (!v) yukle(); } }
+
+function tost(m, hata) {
+  const t = $("#tost"); $("#tost-i").innerHTML = ik(hata ? "uyari" : "tamam"); $("#tost-m").textContent = m;
+  t.className = "kart tost gor" + (hata ? " hata" : ""); clearTimeout(tost.z); tost.z = setTimeout(() => t.classList.remove("gor"), hata ? 8000 : 3200);
+}
+function onay(baslik, mesaj, evet = "Tamam", tehlike = false) {
+  return new Promise(c => {
+    $("#md-b").textContent = baslik; $("#md-m").textContent = mesaj; const e = $("#md-e");
+    e.textContent = evet; e.className = "btn " + (tehlike ? "mavi" : "ana"); if (tehlike) e.style.background = "var(--err)", e.style.borderColor = "var(--err)"; else e.style.background = e.style.borderColor = "";
+    $("#perde").classList.add("gor");
+    const bitir = v => { $("#perde").classList.remove("gor"); e.onclick = $("#md-h").onclick = null; c(v); };
+    e.onclick = () => bitir(true); $("#md-h").onclick = () => bitir(false);
+  });
+}
+
+async function yukle() {
+  try { D = await api("/api/durum"); } catch { return; }
+  try { SON = await api("/api/sonuclar"); } catch {}
+  $("#n-ar").textContent = (D.arastirmalar || []).length || "";
+  $("#n-tk").textContent = (D.takipler || []).length || "";
+  $("#n-rp").textContent = SON ? SON.arastirma.length || "" : "";
+  kaynaklariCiz();
+  ciz();
+  if (SAYFA === "genel") acilisSurprizleri();
+  if (!yukle.ilk) { yukle.ilk = true; turKendiliginden(); }     // ilk açılışta sayfanın turu kendiliğinden başlar (bir kez)
+  api("/api/otomatik").then(o => { OTO = o; $("#n-oto").innerHTML = o.kurulu ? '<span class="rz ok">açık</span>' : ""; if (["genel","otomatik"].includes(SAYFA)) ciz(); }).catch(() => {});
+}
+
+function kaynaklariCiz() {
+  const tum = [...(D.arastirmalar || []), ...(D.takipler || [])];
+  const redditVar = tum.some(o => (o.kaynaklar?.reddit || []).length);
+  const forumlar = new Set(tum.flatMap(o => (o.kaynaklar?.forumlar || []).map(siteAdi)));
+  const satirlar = [["Reddit", redditVar], ["Hacker News", tum.some(o => o.kaynaklar?.hackernews === true)]];
+  const BILINEN = ["Technopat", "Techolay", "DonanımHaber", "ShiftDelete"];
+  for (const s of BILINEN) satirlar.push([s, forumlar.has(s)]);
+  for (const s of forumlar) if (!BILINEN.includes(s)) satirlar.push([s, true]);
+  // Listede ne varsa hepsi "aktif" yazar (seçili/eklenebilir ayrımı kafa karıştırıyordu, "eklenebilir"
+  // Hacker News'i programda yok gibi gösterdi). Tıklayınca o kaynakla yeni araştırma açılır.
+  $("#kaynaklar").innerHTML = satirlar.map(([ad]) => `<div class="kaynak tikla" title="Tıklayın: ${esc(ad)} ile yeni araştırma açılır" onclick="kaynakDene('${esc(ad)}')">${ik("sohbet")}<span>${esc(ad)}</span><span class="rz dolu">aktif</span></div>`).join("")
+    + `<div class="kaynak" style="color:var(--dim);font-size:11.5px;padding-top:2px">${ik("dunya")}<span>Başka bir forum için bölüm adresini yapıştırmanız yeterli</span></div>`;
+}
+function kaynakDene(ad) {
+  if (ad === "Hacker News") return git("form", {tur: "arastirma", i: -1, on: {sorgular: [], reddit: [], forumlar: [], hackernews: true, ad: ""}});
+  git("yeni");
+}
+
+/* ---------- yönlendirme ---------- */
+const BASLIK = {genel:"Genel bakış", yeni:"Yeni araştırma", arastirmalar:"Araştırmalar", raporlar:"Raporlar", takipler:"Takipler",
+  otomatik:"Otomatik takip", etkinlik:"Etkinlik", ayarlar:"Ayarlar", form:"", rapor:""};
+function git(s, p = null) {
+  SAYFA = s; PARAM = p; RSEKME = "genel";
+  const menu = {form: p && p.tur === "takip" ? "takipler" : (p && p.i >= 0 ? "arastirmalar" : "yeni"), rapor:"raporlar"}[s] || s;
+  document.querySelectorAll(".nav").forEach(b => b.classList.toggle("on", b.dataset.git === menu));
+  ciz(); window.scrollTo(0, 0);
+  if (TURI >= 0) turBitir();
+  turKendiliginden();
+}
+document.addEventListener("click", e => { const g = e.target.closest("[data-git]"); if (g) { e.preventDefault(); git(g.dataset.git); } });
+
+function ciz() {
+  if (!D) return;
+  const s = {genel:sGenel, yeni:() => sForm("arastirma", -1), arastirmalar:sArastirmalar, raporlar:sRaporlar, takipler:sTakipler,
+             otomatik:sOtomatik, etkinlik:sEtkinlik, ayarlar:sAyarlar, form:() => sForm(PARAM.tur, PARAM.i, PARAM.on), rapor:sRapor}[SAYFA];
+  if (SAYFA === "form" || SAYFA === "yeni") { if ($("#ana").dataset.form === JSON.stringify([SAYFA, PARAM])) return; }
+  const yol = SAYFA === "rapor" && PARAM ? PARAM.ad : SAYFA === "form" ? (PARAM.i >= 0 ? "Düzenle" : PARAM.tur === "takip" ? "Yeni takip" : "Yeni araştırma") : BASLIK[SAYFA];
+  $("#yol").textContent = yol;
+  const hata = D.hata ? `<div class="not hata">${ik("uyari")}<div><b>Ayarlar okunamadı.</b> ${esc(D.hata)}
+    ${D.yedek_var ? `<div style="margin-top:8px"><button class="btn k" onclick="yedekDon()">${ik("yenile")}Son çalışan ayarlara dön</button></div>` : ""}</div></div>` : "";
+  const ana = $("#ana");
+  ana.dataset.form = (SAYFA === "form" || SAYFA === "yeni") ? JSON.stringify([SAYFA, PARAM]) : "";
+  ana.innerHTML = hata + s();
+  ikonla(ana);
+  if (s.sonra) s.sonra();
+  if (SAYFA === "form" || SAYFA === "yeni") formHazirla();
+  if (SAYFA === "etkinlik") logCiz(true);
+}
+
+/* ---------- grafikler (SVG) ---------- */
+function adim(mx) { const k = Math.max(mx, 1) / 4, us = Math.pow(10, Math.floor(Math.log10(k))), b = k / us; return (b <= 1 ? 1 : b <= 2 ? 2 : b <= 2.5 ? 2.5 : b <= 5 ? 5 : 10) * us; }
+function yatay(veri, bos, dar) {
+  if (!veri || !veri.length) return `<div class="bos">${ik("katman")}${bos}</div>`;
+  const W = dar ? 380 : 560, ET = dar ? 130 : 190, sat = 26, H = veri.length * sat + 26, mx = Math.max(...veri.map(v => v[1]), 1), st = adim(mx), ust = Math.ceil(mx / st) * st;
+  const x = v => ET + (W - ET - 10) * v / ust;
+  let g = "";
+  for (let t = 0; t <= ust + 1e-9; t += st) g += `<line class="g" x1="${x(t)}" x2="${x(t)}" y1="0" y2="${H - 22}"/><text x="${x(t)}" y="${H - 6}" text-anchor="middle">${kisa(Math.round(t))}</text>`;
+  const kes = s => s.length > (dar ? 20 : 30) ? s.slice(0, dar ? 19 : 29) + "…" : s;
+  veri.forEach(([et, v], i) => {
+    const y = i * sat + 6;
+    g += `<text x="${ET - 10}" y="${y + 11}" text-anchor="end"><title>${esc(et)}</title>${esc(kes(String(et)))}</text>`;
+    g += `<rect class="c" x="${ET}" y="${y + 2}" width="${Math.max(x(v) - ET, 2)}" height="13" rx="2"><title>${esc(et)}: ${sayi(v)}</title></rect>`;
+  });
+  return `<div class="grafik"><svg viewBox="0 0 ${W} ${H}">${g}</svg></div>`;
+}
+function dikey(veri, bos, etiketAy) {
+  if (!veri || !veri.length) return `<div class="bos">${ik("katman")}${bos}</div>`;
+  const W = 560, H = 230, SOL = 34, ALT = 24, mx = Math.max(...veri.map(v => v[1]), 1), st = adim(mx), ust = Math.ceil(mx / st) * st;
+  const y = v => (H - ALT) - (H - ALT - 8) * v / ust, gw = (W - SOL) / veri.length, bw = Math.min(gw * 0.78, 64);
+  let g = "";
+  for (let t = 0; t <= ust + 1e-9; t += st) g += `<line class="g" x1="${SOL}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text x="${SOL - 8}" y="${y(t) + 4}" text-anchor="end">${kisa(Math.round(t))}</text>`;
+  const her = Math.ceil(veri.length / 7);
+  veri.forEach(([et, v], i) => {
+    const cx = SOL + gw * i + gw / 2;
+    g += `<rect class="c" x="${cx - bw/2}" y="${y(v)}" width="${bw}" height="${Math.max((H - ALT) - y(v), v ? 2 : 0)}" rx="3"><title>${esc(et)}: ${sayi(v)}</title></rect>`;
+    if (i % her === 0) g += `<text x="${cx}" y="${H - 6}" text-anchor="middle">${esc(et)}</text>`;
+  });
+  return `<div class="grafik"><svg viewBox="0 0 ${W} ${H}">${g}</svg></div>`;
+}
+
+/* ---------- genel bakış ---------- */
+function sGenel() {
+  const ar = D.arastirmalar || [], tk = D.takipler || [], rp = SON ? SON.arastirma : [];
+  const yorum = rp.reduce((t, r) => t + (r.ozet.yorum || 0), 0), konu = rp.reduce((t, r) => t + (r.ozet.konu || 0), 0);
+  const kaynak = {};
+  rp.forEach(r => Object.entries(r.ozet.kaynaklar || {}).forEach(([k, v]) => kaynak[k] = (kaynak[k] || 0) + (v.yorum || 0)));
+  const kv = Object.entries(kaynak).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const sonTk = Math.max(0, ...Object.values(D.son_takip || {}));
+  return `<div class="baslik"><div><h1>Genel bakış</h1><p>Araştırma sorgusu → ilgili konular → konuların içi → tüm yorumlar → tek dosya.</p></div>
+    <div class="eylem">${yumurtaRozet()}<button class="btn ana" data-git="yeni">${ik("artiyalin")}Yeni araştırma</button></div></div>
+  ${rp.length ? "" : `<div class="kart baslarken"><h2>Başlarken: 3 adımda ilk raporunuz</h2><div class="alt">Hiçbir kurulum ya da ayar gerekmez. İnternet bağlantısı yeterli.</div>
+    <div class="adimlar">
+      <div><span class="no">1</span><div><b>Ne aranacak?</b><small>“Yeni araştırma”ya tıklayın, aradığınız kelimeleri yazın (ör. <i>teknik analiz kitap önerisi</i>).</small></div></div>
+      <div><span class="no">2</span><div><b>Nerede aranacak?</b><small>Hazır kaynak kartlarından Reddit topluluklarını ya da forumları seçin.</small></div></div>
+      <div><span class="no">3</span><div><b>Kaydet ve çalıştır</b><small>Birkaç dakika içinde tüm konular ve yorumlar tek dosyada, “Raporlar”da hazır olur.</small></div></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ana" data-git="yeni">${ik("artiyalin")}İlk araştırmamı başlat</button><button class="btn" onclick="turBaslat()">${ik("soru")}1 dakikalık tanıtım turu</button></div></div>`}
+  <div class="kart hizli">${ik("baglanti")}<input id="hizli" placeholder="Hızlı başlat: Reddit, Hacker News ya da forum adresini yapıştırın veya aranacak kelimeyi yazın (ör. https://www.reddit.com/r/Yatirim/search/?q=trading)" onkeydown="if(event.key==='Enter'){event.preventDefault();hizli()}"><button class="btn k" onclick="hizli()">Devam ${ik("sag")}</button></div>
+  <div class="kpi">
+    <div class="kart"><div class="e">${ik("liste")}Araştırma</div><div class="d num">${ar.length}</div><div class="a">${ar.filter(a => a.aktif !== false).length} aktif</div></div>
+    <div class="kart"><div class="e">${ik("katman")}Çekilen konu</div><div class="d num">${kisa(konu)}</div><div class="a">${rp.length} raporda</div></div>
+    <div class="kart"><div class="e">${ik("yorum")}Toplanan yorum</div><div class="d num">${kisa(yorum)}</div><div class="a">tekrar ve botlar ayıklandı</div></div>
+    <div class="kart"><div class="e">${ik("zil")}Takip</div><div class="d num">${tk.length}</div><div class="a">${sonTk ? "son tarama " + once(sonTk) : "henüz taranmadı"}</div></div>
+  </div>
+  <div class="izgara g3">
+    <div class="kart blok"><div class="blok-bas"><div><h2>Son raporlar</h2><div class="alt">Çalıştırılan araştırmalar</div></div><div class="sag"><button class="btn sade k" data-git="raporlar">Tümü ${ik("sag")}</button></div></div>
+      ${rp.length ? rp.slice(0, 6).map((r, i) => `<div class="satir tikla" onclick="raporAc(${i})"><div style="min-width:0"><div class="ad">${esc(r.ad)}</div><div class="ac">${tarih(r.zaman)} · ${once(r.zaman)}</div></div>
+        <div class="sag"><span class="ac num">${r.ozet.konu != null ? sayi(r.ozet.konu) + " konu · " + sayi(r.ozet.yorum) + " yorum" : ""}</span><span class="rz ok">${ik("tamam")}Tamamlandı</span></div></div>`).join("")
+        : `<div class="bos">${ik("dosya")}Henüz rapor yok. Yukarıdan bir adres yapıştırın ya da “Yeni araştırma” ile başlayın.</div>`}
+    </div>
+    <div class="kart blok"><h2>Kaynaklar</h2><div class="alt">Toplanan yorum sayısı</div>${yatay(kv.map(([k, v]) => [k, v]), "Rapor üretilince burada görünür.", true)}</div>
+  </div>
+  <div class="izgara">
+    <div class="kart blok"><div class="blok-bas"><div><h2>Otomatik takip</h2><div class="alt">Program kapalıyken de arka planda tarar</div></div><div class="sag"><button class="btn sade k" data-git="otomatik">Yönet ${ik("sag")}</button></div></div>
+      ${!OTO ? "" : OTO.kurulu ? `<div class="satir"><span class="rz ok">${ik("tamam")}Açık · ${OTO.saat} saatte bir</span><span class="ac">Sonraki: ${esc(OTO.sonraki || "—")}</span></div>
+        <div class="satir"><span class="ac">Son tarama</span><span class="sag">${sonTk ? tarih(sonTk) : "henüz yok"}</span></div>`
+        : `<div class="satir"><span class="rz">Kapalı</span><span class="ac">Takiplerinizi düzenli taratmak için açın.</span><span class="sag"><button class="btn k" data-git="otomatik">Aç</button></span></div>`}
+    </div>
+    <div class="kart blok"><h2>Takipler</h2><div class="alt">Her taramada yalnızca yeni konu ve yorumlar</div>
+      ${tk.length ? tk.slice(0, 4).map((t, i) => `<div class="satir"><div style="min-width:0"><div class="ad">${esc(t.ad)}</div><div class="ac">${esc(sorgulari(t).join(", "))}</div></div>
+        <div class="sag"><span class="ac">${(D.son_takip || {})[t.ad] ? once(D.son_takip[t.ad]) : "taranmadı"}</span><button class="btn k" onclick="calistir('takip',[D.takipler[${i}].ad])">${ik("oynat")}Tara</button></div></div>`).join("")
+        : `<div class="bos">${ik("zil")}Takip yok. <a href="#" onclick="git('form',{tur:'takip',i:-1});return false">Takip ekleyin</a>.</div>`}
+    </div>
+  </div>`;
+}
+function hizli() {
+  const v = $("#hizli").value.trim(); if (!v) return $("#hizli").focus();
+  const on = {sorgular: [], reddit: [], forumlar: []};
+  const m = v.match(/reddit\.com\/r\/([A-Za-z0-9_]+)/i);
+  if (m) { on.reddit = [m[1]]; try { const q = new URL(v.startsWith("http") ? v : "https://" + v).searchParams.get("q"); if (q) on.sorgular = [q]; } catch {} }
+  else if (/ycombinator\.com|hn\.algolia\.com/i.test(v)) { on.hackernews = true; try { const q = new URL(v.startsWith("http") ? v : "https://" + v).searchParams.get("q") || new URL(v.startsWith("http") ? v : "https://" + v).searchParams.get("query"); if (q) on.sorgular = [q]; } catch {} }
+  else if (/^https?:\/\/|^www\./i.test(v)) on.forumlar = [v];
+  else on.sorgular = v.split(/[,\n]+/).map(etiketsiz).filter(Boolean);
+  on.ad = on.forumlar[0] && konuAdresi(on.forumlar[0]) ? konuAdi(on.forumlar[0]) :
+    [on.sorgular[0], on.reddit[0] ? "r/" + on.reddit[0] : on.forumlar[0] ? siteAdi(on.forumlar[0]) : on.hackernews ? "Hacker News" : ""].filter(Boolean).join(" · ");
+  git("form", {tur: "arastirma", i: -1, on});
+}
+
+/* ---------- araştırmalar / takipler ---------- */
+function kaynakCip(o) {
+  const k = o.kaynaklar || {};
+  return [...(k.reddit || []).map(s => `<span class="cip k">${ik("sohbet")}r/${esc(String(s).replace(/^r\//, ""))}</span>`),
+          ...(k.forumlar || []).map(f => `<span class="cip k" title="${esc(f)}">${ik("dunya")}${esc(siteAdi(f))}</span>`),
+          ...(k.hackernews === true ? [`<span class="cip k">${ik("dunya")}Hacker News</span>`] : [])].join("");
+}
+const TARIH_AD = {"":"Tüm zamanlar","son 7 gün":"Son 7 gün","son 30 gün":"Son 30 gün","son 3 ay":"Son 3 ay","son 6 ay":"Son 6 ay","son 1 yıl":"Son 1 yıl","son 2 yıl":"Son 2 yıl"};
+const SIRA_AD = {alaka:"alakaya göre", yorum:"yorum sayısına göre", tarih:"en yeniler"};
+function sArastirmalar() {
+  const ar = D.arastirmalar || [];
+  return `<div class="baslik"><div><h1>Araştırmalar</h1><p>Kayıtlı aramalarınız. “Çalıştır” ile konular ve tüm yorumları toplanıp tek rapor hazırlanır.</p></div>
+    <div class="eylem">${ar.filter(a => a.aktif !== false).length > 1 ? `<button class="btn t-hepsi" onclick="calistir('arastirma',[])">${ik("oynat")}Hepsini çalıştır</button>` : ""}<button class="btn ana" data-git="yeni">${ik("artiyalin")}Yeni araştırma</button></div></div>
+  ${ar.length ? ar.map((a, i) => `<div class="kart kayit ${a.aktif === false ? "pasif" : ""}"><div class="gv">
+      <div class="ad">${esc(a.ad)}${a.aktif === false ? '<span class="rz">pasif</span>' : ""}${(D.yarim || {})[a.ad] ? `<span class="rz uy" title="Durduruldu ya da program/bilgisayar kapandı. Çalıştır'a basınca kaldığı yerden devam eder.">${ik("uyari")}Yarıda kaldı · ${esc(D.yarim[a.ad].konu)} konu alındı</span>` : ""}</div>
+      <div class="ac">Kaynak başına en çok ${esc(a.konu_sayisi ?? 50)} konu · ${esc(TARIH_AD[a.tarih || ""] ?? a.tarih)} · ${esc(SIRA_AD[a.siralama || "alaka"] || "")}${a.min_yorum ? " · en az " + esc(a.min_yorum) + " yorum" : ""}</div>
+      <div class="cipler">${sorgulari(a).map(s => `<span class="cip">${ik("ara")}${esc(s)}</span>`).join("")}${kaynakCip(a)}</div></div>
+    <div class="ey"><button class="btn mavi k" onclick="calistir('arastirma',[D.arastirmalar[${i}].ad])">${ik("oynat")}${(D.yarim || {})[a.ad] ? "Devam et" : "Çalıştır"}</button>
+      ${(D.yarim || {})[a.ad]?.konu ? `<button class="btn k t-rapor" title="Beklemeden, şimdiye kadar alınan konularla rapor yazar" onclick="calistir('rapor',[D.arastirmalar[${i}].ad])">${ik("dosya")}Toplananlarla rapor</button>` : ""}
+      <button class="btn k t-duzenle" onclick="git('form',{tur:'arastirma',i:${i}})">${ik("kalem")}Düzenle</button>
+      <button class="btn k sade t-sil" title="Sil" onclick="sil('arastirma',${i})">${ik("sil")}</button></div></div>`).join("")
+    : `<div class="bos">${ik("liste")}Henüz kayıtlı araştırma yok.<div style="margin-top:12px"><button class="btn ana" data-git="yeni">${ik("artiyalin")}Yeni araştırma</button></div></div>`}`;
+}
+function sTakipler() {
+  const tk = D.takipler || [];
+  return `<div class="baslik"><div><h1>Takipler</h1><p>Sürekli izleme: her tarama yalnızca bir önceki taramadan bu yana gelen yeni konu ve yorumları yazar.</p></div>
+    <div class="eylem">${tk.length ? `<button class="btn" onclick="calistir('takip',[])">${ik("oynat")}Hepsini şimdi tara</button>` : ""}<button class="btn ana" onclick="git('form',{tur:'takip',i:-1})">${ik("artiyalin")}Yeni takip</button></div></div>
+  ${OTO && !OTO.kurulu && tk.length ? `<div class="not">${ik("saat")}<div>Takipleriniz şu an yalnızca siz “Tara” deyince çalışıyor. Belirli aralıklarla kendiliğinden taransın isterseniz <a href="#" data-git="otomatik">otomatik takibi açın</a>.</div></div>` : ""}
+  ${tk.length ? tk.map((t, i) => { const s = (D.son_takip || {})[t.ad]; return `<div class="kart kayit ${t.aktif === false ? "pasif" : ""}"><div class="gv">
+      <div class="ad">${esc(t.ad)}${t.aktif === false ? '<span class="rz">duraklatıldı</span>' : '<span class="rz ok">aktif</span>'}</div>
+      <div class="ac">Son tarama: ${s ? tarih(s) + " (" + once(s) + ")" : "henüz taranmadı"}${t.min_yorum ? " · konu en az " + esc(t.min_yorum) + " yoruma ulaşınca" : ""}</div>
+      <div class="cipler">${sorgulari(t).map(q => `<span class="cip">${ik("ara")}${esc(q)}</span>`).join("")}${kaynakCip(t)}</div></div>
+    <div class="ey"><button class="btn mavi k" onclick="calistir('takip',[D.takipler[${i}].ad])">${ik("oynat")}Şimdi tara</button>
+      <button class="btn k" onclick="git('form',{tur:'takip',i:${i}})">${ik("kalem")}Düzenle</button>
+      <button class="btn k sade" title="Sil" onclick="sil('takip',${i})">${ik("sil")}</button></div></div>`; }).join("")
+    : `<div class="bos">${ik("zil")}Henüz takip yok.<div style="margin-top:12px"><button class="btn ana" onclick="git('form',{tur:'takip',i:-1})">${ik("artiyalin")}Yeni takip</button></div></div>`}`;
+}
+
+/* ---------- form ---------- */
+const TP = "https://www.technopat.net/sosyal/bolum/", TO = "https://techolay.net/sosyal/bolum/", DH = "https://forum.donanimhaber.com/",
+      SD = "https://forum.shiftdelete.net/forumlar/", TPC = "https://tpc.net.tr/forum/forumlar/", FF = "https://forumfiber.com/forums/";
+const xf = (site, bolum) => `https://${site}/forums/${bolum}/`;
+const r = (ad, ac) => ["reddit", ad, "r/" + ad, "Reddit · " + ac];
+const fm = (url, ad, ac) => ["forum", url, ad, "Forum · " + ac];
+const HAZIR = [
+  {grup: "Türkçe · Ekonomi ve yatırım", liste: [
+    r("Yatirim", "yatırım"), r("borsavefon", "borsa ve fon"), r("Finans", "finans"), r("ekonomi", "ekonomi"),
+    r("Kazanc", "kazanç, yan gelir"), r("kriptopara", "kripto"),
+    fm(TP + "doviz-para-ve-yatirim-altin-dolar-euro-borsa.169/", "Technopat · Para ve Yatırım", "altın, döviz, borsa"),
+    fm(TP + "kredi-kartlari-krediler-ve-bankalar.168/", "Technopat · Banka ve Kredi", "banka, kredi"),
+    fm(TO + "doviz-para-ve-yatirim-altin-dolar-euro-borsa.148/", "Techolay · Para ve Yatırım", "altın, döviz, borsa"),
+    fm(TO + "nft-ve-kripto-paralar.146/", "Techolay · Kripto", "kripto paralar"),
+    fm(DH + "borsa-hisse-senetleri-halka-arzlar--f2766", "DonanımHaber · Borsa", "hisse, halka arz"),
+    fm(DH + "kripto-para-ve-madencilik--f2111", "DonanımHaber · Kripto", "kripto para"),
+    fm(SD + "bitcoin.539/", "ShiftDelete · Bitcoin", "bitcoin"),
+    fm(SD + "internetten-para-kazanmak-adsense-adwords-diger.171/", "ShiftDelete · Para Kazanma", "internetten gelir"),
+    fm(DH + "finans-forumlari--f2605", "DonanımHaber · Finans Forumları (tümü)", "18 finans bölümü birden"),
+    fm(DH + "yatirim-araclari--f2116", "DonanımHaber · Yatırım Araçları", "altın, döviz, yatırım"),
+    fm(DH + "yatirim-fonlari--f2767", "DonanımHaber · Yatırım Fonları", "fon, BES, ETF"),
+    fm(DH + "doviz-yatirimlari--f2769", "DonanımHaber · Döviz", "dolar, euro"),
+    fm(DH + "bankalar-kredi-kartlari-krediler--f2106", "DonanımHaber · Banka ve Kredi", "banka, kredi kartı"),
+    fm(DH + "emlak-borsasi-insaat-ve-projeler--f2076", "DonanımHaber · Emlak", "konut, inşaat"),
+    fm(DH + "is-kanunu-sosyal-sigortalar-ve-bireysel-emeklilik--f2126", "DonanımHaber · SGK ve Emeklilik", "iş kanunu, BES"),
+    fm(TO + "kredi-kartlari-krediler-ve-bankalar.147/", "Techolay · Banka ve Kredi", "banka, kredi"),
+    fm(TO + "emlak.149/", "Techolay · Emlak", "ev, kira"), r("kripto", "kripto (Türkçe)")]},
+  {grup: "Türkçe · Gündem ve genel", liste: [
+    r("Turkey", "genel gündem"), r("TurkeyJerky", "gündem, sohbet"), r("KGBTR", "gündem, sohbet"), r("Turkiye", "gündem"), r("AskTurkey", "Türkiye soru-cevap"),
+    r("istanbul", "İstanbul"), r("ankara", "Ankara"),
+    fm(TP + "dunya-ve-turkiye-gundemi.157/", "Technopat · Gündem", "Türkiye ve dünya"),
+    fm(TO + "dunya-ve-turkiye-gundemi.180/", "Techolay · Gündem", "Türkiye ve dünya"),
+    fm(TP + "kariyer-alanlari.192/", "Technopat · Kariyer", "iş, meslek"),
+    fm(TP + "webden-ve-magazadan-alisveris.107/", "Technopat · Alışveriş", "e-ticaret, mağaza")]},
+  {grup: "Türkçe · Eğitim, sınav ve kariyer", liste: [
+    fm(DH + "tyt-ayt-ydt--f615", "DonanımHaber · TYT / AYT / YDT", "YKS, kaynak, kanal"),
+    fm(DH + "kamu-personeli-secme-sinavi-kpss--f1995", "DonanımHaber · KPSS", "KPSS"),
+    fm(DH + "universite--f2038", "DonanımHaber · Üniversite", "bölüm, üniversite"),
+    fm(DH + "mesleki-egitim-kurslar-ve-sertifikasyon-programlari--f2005", "DonanımHaber · Kurs ve Sertifika", "kurs, sertifika"),
+    fm(DH + "yabanci-diller-ve-dil-egitimi--f669", "DonanımHaber · Yabancı Dil", "İngilizce, dil eğitimi"),
+    fm(TP + "egitim.81/", "Technopat · Eğitim", "okul, üniversite"),
+    fm(TP + "osym-sinavlari.179/", "Technopat · ÖSYM Sınavları", "YKS, KPSS, ALES"),
+    fm(TO + "egitim.184/", "Techolay · Eğitim", "okul, üniversite"),
+    fm(TO + "osym-sinavlari.237/", "Techolay · ÖSYM Sınavları", "YKS, KPSS"),
+    fm(TO + "kariyer-alanlari.163/", "Techolay · Kariyer", "iş, meslek"),
+    fm(SD + "sinavlar.391/", "ShiftDelete · Sınavlar", "sınav"),
+    fm(SD + "kariyer.86/", "ShiftDelete · Kariyer", "iş, meslek")]},
+  {grup: "Türkçe · Bilgisayar donanımı ve soğutma", liste: [
+    fm(TP + "masaustu-bilgisayarlar.28/", "Technopat · Masaüstü", "masaüstü PC"),
+    fm(TP + "overclock-ve-sogutma.32/", "Technopat · Soğutma", "fan, soğutucu, ısınma"),
+    fm(TP + "bilgisayar-toplama.202/", "Technopat · Bilgisayar Toplama", "sistem toplama"),
+    fm(TO + "masaustu-bilgisayarlar.64/", "Techolay · Masaüstü", "masaüstü PC"),
+    fm(TO + "overclock-ve-sogutma.73/", "Techolay · Soğutma", "fan, soğutucu, ısınma"),
+    fm(DH + "hava-sogutma--f252", "DonanımHaber · Hava Soğutma", "fan, soğutucu"),
+    fm(DH + "overclock-sogutma-ve-pc-modifikasyon--f18", "DonanımHaber · Overclock ve Soğutma", "overclock, modifikasyon"),
+    fm(SD + "donanim-sorunlari-ve-cozumler.31/", "ShiftDelete · Donanım Sorunları", "arıza, çözüm"),
+    fm(SD + "masaustu-bilgisayarlar.245/", "ShiftDelete · Masaüstü", "masaüstü PC"),
+    fm(TP + "ekran-karti.250/", "Technopat · Ekran Kartı", "GPU"),
+    fm(TP + "islemci.251/", "Technopat · İşlemci", "CPU"),
+    fm(TO + "ekran-karti.209/", "Techolay · Ekran Kartı", "GPU"),
+    fm(SD + "ekran-karti.206/", "ShiftDelete · Ekran Kartı", "GPU"),
+    fm(DH + "monitor--f300", "DonanımHaber · Monitör", "monitör"),
+    fm(SD + "monitorler.210/", "ShiftDelete · Monitörler", "monitör"),
+  ]},
+  {grup: "Türkçe · Teknoloji, telefon, otomobil", liste: [
+    r("CodingTR", "yazılım"), r("bilgisayar", "bilgisayar"),
+    fm(TP + "dizustu-bilgisayarlar.29/", "Technopat · Dizüstü", "laptop"),
+    fm(TO + "dizustu-bilgisayarlar.65/", "Techolay · Dizüstü", "laptop"),
+    fm(DH + "notebook-ultrabook-oyuncu-dizustu-tavsiye-bolumu--f2035", "DonanımHaber · Notebook", "laptop tavsiye"),
+    fm(TP + "telefon-tavsiyeleri.240/", "Technopat · Telefon", "telefon tavsiye"),
+    fm(TO + "telefon-tavsiyeleri.13/", "Techolay · Telefon", "telefon tavsiye"),
+    fm(SD + "telefon-onerileri.164/", "ShiftDelete · Telefon Önerileri", "telefon tavsiye"),
+    fm(SD + "akilli-telefonlar.452/", "ShiftDelete · Akıllı Telefonlar", "telefon"),
+    fm(TP + "yapay-zeka-araclari.353/", "Technopat · Yapay Zekâ", "yapay zekâ araçları"),
+    fm(TO + "yapay-zeka.369/", "Techolay · Yapay Zekâ", "yapay zekâ"),
+    fm(SD + "yapay-zeka-genel.567/", "ShiftDelete · Yapay Zekâ", "yapay zekâ"),
+    fm(TP + "otomobil.77/", "Technopat · Otomobil", "otomobil"),
+    fm(TO + "otomobil.135/", "Techolay · Otomobil", "otomobil"),
+    fm(SD + "otomobil.22/", "ShiftDelete · Otomobil", "otomobil"),
+    fm(DH + "elektrikli-araclar--f2798", "DonanımHaber · Elektrikli Araçlar", "elektrikli otomobil, şarj"),
+    fm(TP + "android.38/", "Technopat · Android", "Android"),
+    fm(TP + "iphone.44/", "Technopat · iPhone", "iPhone"),
+    fm(TP + "beyaz-esya.104/", "Technopat · Beyaz Eşya", "buzdolabı, çamaşır makinesi"),
+    fm(DH + "akilli-ev-sistemleri--f2630", "DonanımHaber · Akıllı Ev", "akıllı ev")]},
+  {grup: "Türkçe · Yazılım ve güvenlik", liste: [
+    fm(TP + "programlama.26/", "Technopat · Programlama", "yazılım"),
+    fm(DH + "yazilim-gelistirme--f202", "DonanımHaber · Yazılım Geliştirme", "yazılım"),
+    fm(TP + "gnu-linux.13/", "Technopat · Linux", "Linux"),
+    fm(TP + "guvenlik.19/", "Technopat · Güvenlik", "virüs, güvenlik"),
+    fm(TO + "guvenlik.81/", "Techolay · Güvenlik", "virüs, güvenlik"),
+    fm(SD + "guvenlik.44/", "ShiftDelete · Güvenlik", "virüs, güvenlik")]},
+  {grup: "Türkçe · İnternet, fiber ve modem (forumlar)", liste: [
+    fm(DH + "turk-telekom-ttnet--f591", "DonanımHaber · Türk Telekom (TTNET)", "fiber, ADSL"),
+    fm(FF + "internet-servis-saglayicilari.78/", "ForumFiber · Servis Sağlayıcılar", "tüm operatörler"),
+    fm(FF + "internet-altyapisi.110/", "ForumFiber · İnternet Altyapısı", "fiber altyapı, FTTH"),
+    fm(FF + "turk-telekom.2/", "ForumFiber · Türk Telekom", "Türk Telekom"),
+    fm(FF + "turknet.10/", "ForumFiber · TurkNet", "TurkNet"),
+    fm(FF + "turkcell-superonline.11/", "ForumFiber · Superonline", "Turkcell Superonline"),
+    fm(FF + "vodafone-net.12/", "ForumFiber · Vodafone Net", "Vodafone Net"),
+    fm(FF + "soru-cevap.76/", "ForumFiber · Soru & Cevap", "modem, kurulum, sorun"),
+    fm(TPC + "internet-servis-saglayicilari.34/", "TPC · İnternet Servis Sağlayıcıları", "operatörler, fiber"),
+    fm(TPC + "internet-hakkinda.22/", "TPC · İnternet Hakkında", "altyapı, genel"),
+    fm(TPC + "modem-router.204/", "TPC · Modem / Router", "modem, router")]},
+  {grup: "Global · Yatırım ve ekonomi (İngilizce)", global: true, liste: [
+    r("investing", "yatırım"), r("stocks", "hisse"), r("StockMarket", "borsa"), r("wallstreetbets", "borsa, spekülasyon"),
+    r("ValueInvesting", "değer yatırımı"), r("dividends", "temettü"), r("ETFs", "ETF"), r("options", "opsiyon"),
+    r("Daytrading", "günlük işlem"), r("personalfinance", "kişisel finans"), r("FinancialPlanning", "finansal plan"),
+    r("economics", "ekonomi"), r("finance", "finans"), r("pennystocks", "küçük hisseler"), r("Bogleheads", "uzun vade, endeks"),
+    r("Fire", "erken emeklilik"), r("eupersonalfinance", "Avrupa kişisel finans"), r("smallbusiness", "küçük işletme")]},
+  {grup: "Global · Teknik analiz ve trading (İngilizce)", global: true, liste: [
+    r("technicalanalysis", "teknik analiz"), r("InnerCircleTraders", "ICT, smart money, FVG"),
+    r("Wyckoff", "Wyckoff metodu"), r("Trading", "trading genel"), r("swingtrading", "swing trading"),
+    r("Forex", "forex"), r("FuturesTrading", "vadeli işlemler"), r("algotrading", "algoritmik işlem"),
+    r("RealDayTrading", "günlük işlem eğitimi"), r("TradingView", "TradingView, grafik"), r("thetagang", "opsiyon satışı")]},
+  {grup: "Global · Ev ağı, home lab ve modem (İngilizce)", global: true, liste: [
+    r("HomeNetworking", "ev ağı, router, modem"), r("openwrt", "OpenWrt"), r("homelab", "home lab"),
+    r("raspberry_pi", "Raspberry Pi"), r("selfhosted", "kendi sunucun"), r("HomeServer", "ev sunucusu"),
+    r("networking", "ağ (profesyonel)"), r("Ubiquiti", "Ubiquiti / UniFi"), r("PFSENSE", "pfSense")]},
+  {grup: "Global · Kripto (İngilizce)", global: true, liste: [
+    r("CryptoCurrency", "kripto"), r("Bitcoin", "bitcoin"), r("ethereum", "ethereum"), r("CryptoMarkets", "kripto piyasası"),
+    r("CryptoTechnology", "kripto teknolojisi"), r("solana", "Solana"), r("defi", "DeFi")]},
+  {grup: "Global · Siber güvenlik ve yazılım (İngilizce)", global: true, liste: [
+    r("cybersecurity", "siber güvenlik"), r("netsec", "ağ güvenliği"), r("hacking", "hacking"), r("AskNetsec", "güvenlik soru-cevap"),
+    r("sysadmin", "sistem yönetimi"), r("techsupport", "teknik destek"), r("learnprogramming", "programlama öğrenme"),
+    r("Python", "Python"), r("webdev", "web geliştirme")]},
+  {grup: "Global · Donanım, oyun ve telefon (İngilizce)", global: true, liste: [
+    r("pcmasterrace", "oyuncu PC"), r("nvidia", "NVIDIA"), r("Amd", "AMD"), r("Monitors", "monitör"),
+    r("MechanicalKeyboards", "mekanik klavye"), r("Windows11", "Windows 11"), r("Android", "Android"), r("iphone", "iPhone"), r("apple", "Apple")]},
+  {grup: "Global · Teknoloji ve girişim (İngilizce)", global: true, liste: [
+    ["hn", true, "Hacker News", "Teknoloji, girişim, yatırım"], r("technology", "teknoloji"), r("startups", "girişim"),
+    r("Entrepreneur", "girişimcilik"), r("programming", "yazılım"), r("ChatGPT", "ChatGPT"), r("OpenAI", "OpenAI"),
+    r("LocalLLaMA", "yapay zekâ modelleri"), r("buildapc", "bilgisayar toplama"), r("laptops", "laptop"),
+    r("SuggestALaptop", "laptop tavsiye")]},
+  {grup: "Global · Windows, Apple ve donanım forumları (İngilizce)", global: true, liste: [
+    fm(xf("www.windows11forums.com", "windows-11-support.11"), "Windows11Forums · Support", "Windows 11 sorunları"),
+    fm(xf("www.windows11forums.com", "networking.16"), "Windows11Forums · Networking", "ağ, Wi-Fi"),
+    fm(xf("www.windows10forums.com", "windows-10-support.5"), "Windows10Forums · Support", "Windows 10 sorunları"),
+    fm(xf("www.windows10forums.com", "networking.18"), "Windows10Forums · Networking", "ağ, Wi-Fi"),
+    fm(xf("thewindowsforum.com", "windows-11-help-and-support.175"), "TheWindowsForum · Windows 11", "yardım, destek"),
+    fm(xf("thewindowsforum.com", "windows-10-help-and-support.159"), "TheWindowsForum · Windows 10", "yardım, destek"),
+    fm(xf("www.sevenforums.com", "general-discussion.2"), "SevenForums · General", "Windows genel"),
+    fm(xf("www.sevenforums.com", "network-sharing.8"), "SevenForums · Network", "ağ, paylaşım"),
+    fm(xf("malwaretips.com", "general-security-discussions.26"), "MalwareTips · Security", "antivirüs, güvenlik"),
+    fm(xf("malwaretips.com", "security-news.71"), "MalwareTips · Security News", "güvenlik haberleri"),
+    fm(xf("malwaretips.com", "windows-11.226"), "MalwareTips · Windows 11", "Windows 11"),
+    fm(xf("forums.macrumors.com", "iphone.99"), "MacRumors · iPhone", "iPhone"),
+    fm(xf("forums.macrumors.com", "mac-basics-help-and-buying-advice.78"), "MacRumors · Mac Help", "Mac yardım, satın alma"),
+    fm(xf("www.iphoneforums.net", "iphone-help.15"), "iPhoneForums · Help", "iPhone sorunları"),
+    fm(xf("www.iphoneforums.net", "iphone-talk.12"), "iPhoneForums · Talk", "iPhone sohbet"),
+    fm(xf("forums.hardwarezone.com.sg", "internet-bandwidth-networking-clinic.4"), "HardwareZone · Networking", "internet, fiber"),
+    fm(xf("forums.hardwarezone.com.sg", "hardware-clinic.2"), "HardwareZone · Hardware", "donanım"),
+    fm(xf("forums.hardwarezone.com.sg", "software-clinic.3"), "HardwareZone · Software", "yazılım"),
+    fm(xf("forums.hardwarezone.com.sg", "windows-os.377"), "HardwareZone · Windows", "Windows")]},
+];
+const KAYNAK_SAYISI = HAZIR.reduce((t, g) => t + g.liste.length, 0);
+const ayni = (a, b) => String(a).toLowerCase().replace(/\/+$/, "") === String(b).toLowerCase().replace(/\/+$/, "");
+const hazirMi = (tur, v) => HAZIR.some(g => g.liste.some(([t, x]) => t === tur && ayni(x, v)));
+const GLOBAL = new Set(HAZIR.filter(g => g.global).flatMap(g => g.liste).filter(x => x[0] === "reddit" || x[0] === "forum").map(x => x[1].toLowerCase()));
+// Forum adresinin okunur adı (bölüm adı henüz bilinmiyorsa): ".../doviz-yatirimlari--f2769" → "Doviz yatirimlari"
+const slugAd = u => {
+  let s = (u.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() || "");
+  try { s = decodeURIComponent(s); } catch {}
+  s = s.replace(/--f\d+$|\.\d+$/, "").replace(/[-_]+/g, " ").trim();
+  return s ? s[0].toLocaleUpperCase("tr") + s.slice(1) : host(u);
+};
+// Daha önce bir araştırmaya/takibe elle eklenen kaynaklar kart olur: her seferinde adres yazmak gerekmesin
+function benimKaynaklar() {
+  const ad = D.kaynak_adlari || {}, gor = new Set(), liste = [];
+  for (const o of [...(D.arastirmalar || []), ...(D.takipler || [])]) {
+    for (const v of o.kaynaklar?.reddit || []) {
+      const k = "r:" + String(v).toLowerCase();
+      if (!hazirMi("reddit", v) && !gor.has(k)) { gor.add(k); liste.push(r(v, "daha önce eklediğiniz topluluk")); }
+    }
+    for (const v of o.kaynaklar?.forumlar || []) {
+      const k = "f:" + String(v).toLowerCase().replace(/\/+$/, "");
+      if (!hazirMi("forum", v) && !gor.has(k)) {
+        gor.add(k); liste.push(fm(v, ad[v] || `${siteAdi(v)} · ${slugAd(v)}`, "daha önce eklediğiniz bölüm"));
+      }
+    }
+  }
+  return liste;
+}
+function gruplar() {
+  const b = benimKaynaklar();
+  return b.length ? [{grup: "Kaynaklarım · daha önce eklediğiniz", liste: b}, ...HAZIR] : HAZIR;
+}
+function kaynakKartlari(red, frm, hn) {
+  return gruplar().map((g, gi) => {
+    const kart = g.liste.map(([t, v, ad, ac]) => {
+      const secili = t === "hn" ? hn : t === "reddit" ? red.some(x => ayni(x, v)) : frm.some(x => ayni(x, v));
+      return [secili, `<label class="kk"><input type="checkbox" data-tur="${t}" data-v="${esc(String(v))}" ${secili ? "checked" : ""}><span class="kut">${ik("tamam2")}</span>
+      <span class="m"><b>${esc(ad)}</b><small>${esc(ac)}</small></span></label>`]; });
+    const n = kart.filter(k => k[0]).length;
+    return `<details class="kgrup" ${n || gi === 0 ? "open" : ""}><summary><b>${esc(g.grup)}</b><span class="ks">${g.liste.length} kaynak${n ? ` · <em>${n} seçili</em>` : ""}</span></summary>
+      <div class="kkartlar">${kart.map(k => k[1]).join("")}</div></details>`;
+  }).join("");
+}
+function kaynakTopla() {
+  const f = $("#f"), sec = [...f.querySelectorAll(".kk input:checked")];
+  const reddit = sec.filter(x => x.dataset.tur === "reddit").map(x => x.dataset.v);
+  const forumlar = sec.filter(x => x.dataset.tur === "forum").map(x => x.dataset.v);
+  for (const v of $("#f .chips[data-ad=reddit]")._v) if (!reddit.some(x => ayni(x, v))) reddit.push(v);
+  for (const v of $("#f .chips[data-ad=forumlar]")._v) if (!forumlar.some(x => ayni(x, v))) forumlar.push(v);
+  return {reddit, forumlar, hn: sec.some(x => x.dataset.tur === "hn")};
+}
+function kaynakDurum() {
+  const f = $("#f"); if (!f || !f.querySelector(".kk")) return;
+  f.querySelectorAll("details.kgrup").forEach(d => {
+    const t = d.querySelectorAll(".kk").length, n = d.querySelectorAll(".kk input:checked").length;
+    d.querySelector(".ks").innerHTML = `${t} kaynak${n ? ` · <em>${n} seçili</em>` : ""}`;
+  });
+  const {reddit, forumlar, hn} = kaynakTopla(), q = $("#f .chips[data-ad=sorgular]")._v;
+  const turkce = q.some(x => /[çğıöşüÇĞİÖŞÜ]/.test(x)), global = hn || [...reddit, ...forumlar].some(r => GLOBAL.has(r.toLowerCase()));
+  const yerli = [...reddit, ...forumlar].some(r => !GLOBAL.has(r.toLowerCase()));
+  const konu = parseInt(f.elements.konu_sayisi?.value || "30", 10) || 30;
+  // Forumda her kelime ayrı aranır (Technopat'ta 30 kelime yalnız aramada ~14 dk sürdü)
+  const dk = Math.max(1, Math.round(reddit.length * (0.2 + redditParca(q)) + forumlar.length * (2 + Math.max(0, q.length - 1) * 0.3) + (hn ? 0.5 : 0) + (reddit.length + forumlar.length) * Math.min(konu, 200) * 2.5 / 60));
+  const n = reddit.length + forumlar.length + (hn ? 1 : 0);
+  $("#k-ozet").innerHTML = n ? `${ik("saat")}<span><b>${n} kaynak</b> seçili${$("#f [name=konu_sayisi]") ? ` · tahmini süre yaklaşık <b>${dk} dakika</b> (siteleri yormamak için istekler arasında beklenir)` : ""}</span>` : `${ik("uyari")}<span>Henüz kaynak seçilmedi.</span>`;
+  const u = $("#k-uyari");
+  u.style.display = turkce && global ? "" : "none";
+  u.innerHTML = `${ik("uyari")}<div><b>Global kaynaklar İngilizce.</b> Türkçe kelimelerle bu kaynaklarda sonuç çıkmaz${yerli ? " (Türkçe kaynaklarda aranır)" : ""}. İngilizce karşılığını da ekleyin, ör. <i>Turkey fund crisis</i>.</div>`;
+  // Tek başına çok genel kelime ('Önemli', 'detaylar', '%99'): hemen her konuda geçer, alakasız konular gelir
+  // (ör. bir laptop araştırmasında r/KGBTR'den "Duyuru (Önemli)" gibi konular)
+  const genel = q.filter(x => { const k = sade(x.trim()).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    return !k.length || k.every(w => /^\d+$/.test(w) || GENEL.has(w) || DOLGU.has(w)); });
+  const g = $("#k-genel");
+  if (g) {
+    g.style.display = genel.length ? "" : "none";
+    g.innerHTML = genel.length ? `${ik("uyari")}<div><b>${genel.map(x => "“" + esc(x) + "”").join(", ")} tek başına çok genel.</b> Bu ${genel.length > 1 ? "kelimeler" : "kelime"} hemen her konuda geçer; alakasız konular gelir ve araştırma uzar. Asıl konuyla birlikte yazın (ör. <i>${esc(((q.find(x => !genel.includes(x)) || "laptop").trim().split(/\s+/)[0]))} ${esc(genel[0].toLocaleLowerCase("tr"))}</i>) ya da çıkarın.</div>` : "";
+  }
+}
+// Tek başına aranınca alakasız konu getiren genel kelimeler (sadeleştirilmiş)
+const GENEL = new Set(("onemli detay detaylar detayli soru sorular sorun sorunu yardim acil bilgi bilgiler hakkinda iyi kotu " +
+  "guzel yeni eski buyuk kucuk merhaba arkadaslar lutfen konu genel durum fikir fikri fikirler oneri onerisi oneriler " +
+  "tavsiye tavsiyeler herkes biri sey seyler simdi bugun yarin dun hepsi baska ilk son").split(" "));
+
+const TARIHLER = ["", "son 7 gün", "son 30 gün", "son 3 ay", "son 6 ay", "son 1 yıl"];
+const BASLAR = [["son 12 saat","12 saat"],["son 1 gün","1 gün"],["son 3 gün","3 gün"],["son 7 gün","1 hafta"]];
+function chip(ad, degerler, ph, tur) { return `<div class="chips" data-ad="${ad}" data-tur="${tur || ""}" data-v="${esc(JSON.stringify(degerler || []))}"><input placeholder="${esc(ph)}"></div>`; }
+function secim(ad, liste, deger) { return `<div class="secim">${liste.map(([v, t]) => `<label><input type="radio" name="${ad}" value="${esc(v)}" ${v === deger ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>`; }
+function sForm(tur, i, on) {
+  const liste = tur === "arastirma" ? D.arastirmalar || [] : D.takipler || [];
+  const o = i >= 0 ? liste[i] : {};
+  const k = o.kaynaklar || {};
+  const ilk = on || {};
+  const ad = ilk.ad ?? o.ad ?? "", sorg = ilk.sorgular?.length ? ilk.sorgular : sorgulari(o);
+  const red = ilk.reddit?.length ? ilk.reddit : (k.reddit || []);
+  const frm = ilk.forumlar?.length ? ilk.forumlar : (k.forumlar || []);
+  const hn = (ilk.hackernews ?? k.hackernews) === true;
+  const benim = benimKaynaklar(), benimMi = (t, v) => benim.some(([bt, x]) => bt === t && ayni(x, v));
+  const redOzel = red.filter(x => !hazirMi("reddit", x) && !benimMi("reddit", x)),
+        frmOzel = frm.filter(x => !hazirMi("forum", x) && !benimMi("forum", x));
+  const ar = tur === "arastirma";
+  const tarihOzel = ar && !TARIHLER.includes(o.tarih || "");
+  const basOzel = !ar && !BASLAR.some(b => b[0] === (o.baslangic || "son 1 gün"));
+  return `<button type="button" class="geri" onclick="git('${ar ? (i >= 0 ? "arastirmalar" : "genel") : "takipler"}')">${ik("geri")}${ar ? (i >= 0 ? "Araştırmalar" : "Genel bakış") : "Takipler"}</button>
+  <div class="baslik"><div><h1>${i >= 0 ? esc(o.ad) : ar ? "Yeni araştırma" : "Yeni takip"}</h1>
+    <p>${ar ? "Ne arayacağınızı ve nerede arayacağınızı yazın. Kaydedip çalıştırınca konular ve içindeki tüm yorumlar tek dosyada toplanır." : "Takip, seçtiğiniz kaynaklarda kelimeleriniz geçen YENİ konu ve yorumları her taramada ayrı bir dosyaya yazar."}</p></div></div>
+  <form class="kart form-kart" id="f" onsubmit="return false">
+    <div class="fbol"><div class="fb"><h3>Ne aranacak?</h3><p>${ar ? "Her kelime ayrı aranır; sonuçlar birleşir, tekrarlar elenir." : "Konu başlığında, metninde ya da yorumda geçmesi aranır."}</p></div>
+      <div class="alanlar">
+        <div class="alan t"><label>Aranacak kelimeler</label>${chip("sorgular", sorg, "Kelime yazıp Enter'a basın (ör. borsa, fon krizi)")}<span class="ip">Uzun cümle yerine kısa ifadeler ekleyin (ör. <i>teknik analiz eğitim</i>, <i>teknik analiz kitap</i>); her biri ayrı aranır, sonuçlar birleşir. Yalnızca bu kelimelerin başlıkta (ya da Reddit / Hacker News'te konu metninde) geçtiği konular alınır; <i>nasıl, ne, için</i> gibi soru kelimeleri dikkate alınmaz. Forumlar için kısa ve genel kelimeler (ör. <i>fon</i>, <i>borsa</i>) daha çok sonuç verir.</span></div>
+        <div class="alan"><label>Ad <span style="color:var(--dim);font-weight:400">(isteğe bağlı)</span></label><input class="gir" name="ad" value="${esc(ad)}" placeholder="Boş bırakırsanız kelimeden otomatik verilir"><span class="ip">Listede ve sonuç klasöründe bu adla görünür.</span></div>
+        <div class="alan"><label>Durum</label><label class="anahtar"><input type="checkbox" name="aktif" ${o.aktif === false ? "" : "checked"}><span>${ar ? "Aktif (Hepsini çalıştır'a dahil)" : "Aktif (taramalara dahil)"}</span></label></div>
+      </div></div>
+    <div class="fbol"><div class="fb"><h3>Nerede aranacak?</h3><p>Aramak istediğiniz yerlere tıklayın. Birden fazla seçebilirsiniz. ${KAYNAK_SAYISI} hazır kaynak var; listede olmayanı da ekleyebilirsiniz.</p></div>
+      <div>
+        ${kaynakKartlari(red, frm, hn)}
+        <div class="not uy" id="k-uyari" style="display:none"></div>
+        <div class="not uy" id="k-genel" style="display:none"></div>
+        <div class="tahmin" id="k-ozet"></div>
+        <details class="ek" ${redOzel.length || frmOzel.length || (o.forum_kelimeleri || []).length ? "open" : ""}><summary>+ Listede olmayan kaynak ekle<small>Reddit topluluğu ya da forum bölümü adresi; birden fazla adresi birlikte yapıştırabilirsiniz</small></summary>
+          <div class="alanlar">
+            <div class="alan t"><label>Başka Reddit topluluğu</label>${chip("reddit", redOzel, "Topluluk adı ya da adresi (ör. Yatirim veya reddit.com/r/Yatirim)", "reddit")}<span class="ip">Başına r/ yazmanız gerekmez; adresi yapıştırırsanız topluluk adı otomatik alınır.</span></div>
+            <div class="alan t"><label>Başka forum bölümü ya da konusu</label>${chip("forumlar", frmOzel, "Forum bölümünün ya da tek bir konunun adresini yapıştırın", "url")}
+              <span class="ip">Tarayıcıda forumun ilgili bölümünü açıp adres çubuğundaki adresi yapıştırın. XenForo altyapılı forumlar ve DonanımHaber desteklenir.${ar ? " <b>Tek bir konunun adresini</b> yapıştırırsanız yalnız o konu, bütün sayfaları ve yorumlarıyla alınır (filtreler ona uygulanmaz)." : " <b>Tek bir konunun adresini</b> yapıştırırsanız yalnız o konuya gelen yeni yorumlar takip edilir (kelime <i>*</i> ise hepsi, değilse kelimenin geçtiği yorumlar)."}</span></div>
+            <div class="alan t"><label>Forum başlık kelimeleri</label>${chip("forum_kelimeleri", o.forum_kelimeleri, "ör. öneri, tavsiye, hangi")}
+              <span class="ip">Kendi araması olmayan forumlarda (Techolay, DonanımHaber) başlığında bu kelimelerden biri geçen konular da alınır.</span></div>
+          </div></details>
+      </div></div>
+    <div class="fbol"><div class="fb"><h3>Filtreler</h3><p>${ar ? "Hangi konuların rapora gireceğini belirler." : "Takibe girecek içeriği daraltır."}</p></div>
+      <div class="alanlar">
+      ${ar ? `
+        <div class="alan t"><label>Tarih aralığı</label>${secim("tarih", TARIHLER.map(t => [t, TARIH_AD[t]]).concat([["ozel", "Özel aralık"]]), tarihOzel ? "ozel" : (o.tarih || ""))}
+          <input class="gir" name="tarih_ozel" value="${tarihOzel ? esc(o.tarih) : ""}" placeholder="01.01.2025 - 30.06.2025" style="max-width:280px;${tarihOzel ? "" : "display:none"}"></div>
+        <div class="alan"><label>Kaynak başına en çok konu</label><input class="gir num" type="number" min="1" name="konu_sayisi" value="${o.konu_sayisi ?? 50}"><span class="ip">Her kaynaktan alınacak konu sayısı (ör. 30, 50, 200).</span></div>
+        <div class="alan"><label>En az yorum</label><input class="gir num" type="number" min="0" name="min_yorum" value="${o.min_yorum ?? 0}"><span class="ip">Bundan az yorumu olan konular alınmaz. 0 = hepsi.</span></div>
+        <div class="alan t"><label>Konular neye göre seçilsin</label>${secim("siralama", [["alaka","En alakalı"],["yorum","En çok yorum alan"],["tarih","En yeni"]], o.siralama || "alaka")}</div>`
+      : `
+        <div class="alan t"><label>İlk taramada ne kadar geriye bakılsın</label>${secim("baslangic", BASLAR.concat([["ozel","Özel"]]), basOzel ? "ozel" : (o.baslangic || "son 1 gün"))}
+          <input class="gir" name="bas_ozel" value="${basOzel ? esc(o.baslangic) : ""}" placeholder="ör. son 2 gün ya da 01.10.2026" style="max-width:280px;${basOzel ? "" : "display:none"}">
+          <span class="ip">Yalnızca ilk taramayı etkiler; sonraki her tarama bir öncekinden bu yana gelenleri alır.</span></div>
+        <div class="alan"><label>En az yorum</label><input class="gir num" type="number" min="0" name="min_yorum" value="${o.min_yorum ?? 0}"><span class="ip">0 = yeni konu hemen girer. 5 = konu 5 yoruma ulaşınca girer.</span></div>`}
+        <div class="alan ${ar ? "t" : ""}"><label>Hariç tutulacak kelimeler <span style="color:var(--dim);font-weight:400">(isteğe bağlı)</span></label>${chip("haric", o.haric, "ör. kripto, meme")}<span class="ip">Başlığında ya da ilk mesajında bu kelimeler geçen konular alınmaz${ar ? "" : "; kelime eşleşmesiyle tek tek gelen yorumlar da"}.</span></div>
+      </div></div>
+    <div class="form-alt">${i >= 0 ? `<button type="button" class="btn sade tehlike" style="margin-right:auto" onclick="sil('${tur}',${i})">${ik("sil")}Sil</button>` : ""}
+      <button type="button" class="btn" onclick="git('${ar ? (i >= 0 ? "arastirmalar" : "genel") : "takipler"}')">Vazgeç</button>
+      <button type="button" class="btn" id="kaydet" onclick="formKaydet(false)">Kaydet</button>
+      <button type="button" class="btn ana" id="kaydet2" onclick="formKaydet(true)">${ik("oynat")}${ar ? "Kaydet ve çalıştır" : "Kaydet ve tara"}</button></div>
+  </form>`;
+}
+// filtre.py DOLGU ve sadelestir ile aynı
+const DOLGU = new Set(("nasil ne neden nedir mi mu mı mü hangi hangisi icin ile ve veya bir en gibi da de ki bu su o cok daha var yok " +
+  "olan olarak how to the a an of in on for and or is are what which best with do does i my should").split(" "));
+const sade = s => s.replace(/[ıİI]/g, "i").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+// Reddit'te dakikada ~1 arama: sorgular birleşik aramada kaç parçaya bölünür (reddit.py birlesik_sorgular ile aynı)
+function redditParca(q) {
+  if (q.length < 2 || q.some(x => x.trim() === "*")) return Math.max(1, q.length);
+  const g = [...new Set(q.flatMap(x => { const k = x.trim().split(/\s+/);
+    if (k.length <= 2 || /["():]|(^|\s)-\S|\b(NOT|OR|AND)\b/.test(x)) return ["(" + k.join(" ") + ")"];
+    const temiz = k.map(w => w.replace(/[?!.,;]+$/, "")), a0 = temiz.filter(w => w && !DOLGU.has(sade(w)));
+    const a = a0.length ? a0 : temiz;
+    if (a.length <= 2) return ["(" + a.join(" ") + ")"];
+    return a.map((_, i) => "(" + a.filter((_, j) => j !== a.length - 1 - i).join(" ") + ")"); }))];
+  let n = 0, uz = 0;
+  for (const p of g) { if (uz && uz + p.length + 4 > 450) { n++; uz = 0; } uz = uz ? uz + 4 + p.length : p.length; }
+  return n + 1;
+}
+function chipDeger(el) {
+  const tur = el.dataset.tur;
+  return s => {
+    s = s.trim().replace(/^["']|["']$/g, ""); if (!s) return null;
+    if (tur === "reddit") {
+      const m = s.match(/(?:^|\/)r\/([^\s\/?#]+)/); s = m ? m[1] : s.replace(/^\/+|\/+$/g, "");
+      // Reddit topluluk adlarında Türkçe harf olmaz: "Yatırım" → "Yatirim"
+      s = s.replace(/[ıİşŞğĞüÜöÖçÇ]/g, c => ({ı:"i",İ:"I",ş:"s",Ş:"S",ğ:"g",Ğ:"G",ü:"u",Ü:"U",ö:"o",Ö:"O",ç:"c",Ç:"C"}[c]));
+      if (!/^[A-Za-z0-9_]{2,21}$/.test(s)) { tost(`“${s}” bir Reddit topluluk adı değil (ör. Yatirim ya da r/Yatirim).`, true); return null; }
+    } else if (tur === "url") {
+      if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+      if (!/^https?:\/\/[\w.-]+\.[a-z]{2,}\/\S+/i.test(s)) { tost(`“${s}” bir forum bölümü adresi değil. Tarayıcıda forumun ilgili bölümünü açıp adres çubuğundaki adresi yapıştırın.`, true); return null; }
+    } else if (!(s = etiketsiz(s))) return null;
+    return s;
+  };
+}
+function formHazirla() {
+  const f = $("#f"); if (!f) return;
+  f.querySelectorAll(".chips").forEach(el => {
+    el._v = JSON.parse(el.dataset.v || "[]");
+    const inp = $("input", el), norm = chipDeger(el), url = el.dataset.tur === "url";
+    const ciz = () => {
+      el.querySelectorAll(".c").forEach(c => c.remove());
+      el._v.forEach((v, i) => inp.insertAdjacentHTML("beforebegin", `<span class="c" title="${esc(v)}"><span>${esc(url ? siteAdi(v) + " · " + v.replace(/^https?:\/\/(www\.)?/, "") : el.dataset.tur === "reddit" ? "r/" + v : v)}</span><button type="button" data-s="${i}" aria-label="Kaldır">${ik("kapat")}</button></span>`));
+    };
+    const ekle = metin => {
+      // Adres yerine konu başlığı yapıştırılırsa kelime kelime denemek yerine tek, anlaşılır uyarı
+      if (url && metin.trim() && !/https?:\/\/|www\.|[\w-]+\.[a-z]{2,}\//i.test(metin)) { tost(`“${metin.trim()}” bir adres değil. Konu başlığını değil, tarayıcıda o bölümü ya da konuyu açıp adres çubuğundaki adresi (https:// ile başlayan) yapıştırın.`, true); inp.value = ""; return; }
+      (url ? metin.split(/[\s,]+/) : metin.split(/[,\n]+/)).map(norm).filter(Boolean).forEach(v => { if (!el._v.some(x => x.toLowerCase() === v.toLowerCase())) el._v.push(v); }); inp.value = ""; ciz(); };
+    el._ekle = () => { if (inp.value.trim()) ekle(inp.value); };
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter" || (e.key === "," && !url)) { e.preventDefault(); el._ekle(); }
+      else if (e.key === "Backspace" && !inp.value && el._v.length) { el._v.pop(); ciz(); }
+    });
+    inp.addEventListener("blur", () => el._ekle());
+    inp.addEventListener("paste", e => { const t = (e.clipboardData || window.clipboardData).getData("text"); if (/[,\n\s]/.test(t.trim()) || url) { e.preventDefault(); ekle(inp.value + t); } });
+    el.addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) { el._v.splice(+b.dataset.s, 1); ciz(); } else inp.focus(); });
+    ciz();
+  });
+  f.querySelectorAll('input[name="tarih"], input[name="baslangic"]').forEach(r => r.addEventListener("change", () => {
+    const oz = f.elements[r.name === "tarih" ? "tarih_ozel" : "bas_ozel"]; oz.style.display = r.value === "ozel" && r.checked ? "" : "none"; if (r.value === "ozel") oz.focus();
+  }));
+  f.addEventListener("change", kaynakDurum);
+  f.addEventListener("input", kaynakDurum);
+  f.addEventListener("click", () => setTimeout(kaynakDurum, 0));
+  f.addEventListener("keyup", () => setTimeout(kaynakDurum, 0));
+  kaynakDurum();
+  const ilk = $("#f .chips[data-ad=sorgular] input"); if (ilk && !$("#f .chips[data-ad=sorgular]")._v.length) ilk.focus();
+}
+async function formKaydet(calis) {
+  const f = $("#f"), tur = SAYFA === "yeni" ? "arastirma" : PARAM.tur, i = SAYFA === "yeni" ? -1 : PARAM.i;
+  const c = ad => { const el = $(`#f .chips[data-ad=${ad}]`); el._ekle(); return [...el._v]; };
+  const v = n => (f.elements[n]?.value || "").trim();
+  const r = n => (f.querySelector(`input[name=${n}]:checked`) || {}).value;
+  const liste = JSON.parse(JSON.stringify(tur === "arastirma" ? D.arastirmalar || [] : D.takipler || []));
+  const o = i >= 0 ? liste[i] : {};
+  delete o.sorgu;
+  o.ad = v("ad"); o.aktif = f.elements.aktif.checked; o.sorgular = c("sorgular");
+  c("reddit"); c("forumlar");
+  const {reddit, forumlar, hn} = kaynakTopla();
+  o.kaynaklar = {}; if (reddit.length) o.kaynaklar.reddit = reddit; if (forumlar.length) o.kaynaklar.forumlar = forumlar; if (hn) o.kaynaklar.hackernews = true;
+  const fk = c("forum_kelimeleri"); if (fk.length) o.forum_kelimeleri = fk; else delete o.forum_kelimeleri;
+  o.haric = c("haric"); o.min_yorum = parseInt(v("min_yorum") || "0", 10) || 0;
+  if (tur === "arastirma") { o.konu_sayisi = parseInt(v("konu_sayisi") || "50", 10); if (!(o.konu_sayisi >= 1)) return tost("Konu sayısı en az 1 olmalı.", true); o.siralama = r("siralama") || "alaka"; o.tarih = r("tarih") === "ozel" ? v("tarih_ozel") : (r("tarih") || ""); }
+  else o.baslangic = r("baslangic") === "ozel" ? v("bas_ozel") : (r("baslangic") || "son 1 gün");
+  if (tur === "arastirma" ? r("tarih") === "ozel" && !o.tarih : r("baslangic") === "ozel" && !v("bas_ozel"))
+    return tost("Özel tarihi yazın (ör. 01.01.2025 - 30.06.2025) ya da hazır seçeneklerden birini seçin.", true);
+  // Yalnız konu adresleri verildiyse kelime gerekmez: o konuların hepsi alınır / tüm yeni yorumları izlenir
+  if (!o.sorgular.length && forumlar.length && !reddit.length && !hn && forumlar.every(konuAdresi)) o.sorgular = ["*"];
+  if (!o.sorgular.length) return tost(forumlar.some(konuAdresi) ? "Konu adresinin yanında bölüm ya da topluluk da var; onlarda aranacak en az bir kelime ekleyin (yalnız konu adresi verirseniz kelime gerekmez)." : "En az bir aranacak kelime ekleyin.", true);
+  if (!o.ad && o.sorgular.join() === "*" && forumlar.length === 1) o.ad = konuAdi(forumlar[0]);
+  if (!o.ad) o.ad = [o.sorgular[0], reddit[0] ? "r/" + reddit[0] : forumlar[0] ? siteAdi(forumlar[0]) : hn ? "Hacker News" : ""].filter(Boolean).join(" · ");
+  if (!reddit.length && !forumlar.length && !hn) return tost("En az bir kaynak seçin (“Nerede aranacak?” bölümünden tıklayın).", true);
+  if (liste.some((x, j) => j !== i && String(x.ad).toLowerCase() === o.ad.toLowerCase())) return tost("Bu adla başka bir kayıt var; farklı bir ad verin.", true);
+  if (i < 0) liste.push(o);
+  $("#kaydet").disabled = $("#kaydet2").disabled = true;
+  try {
+    const eski = i >= 0 ? (tur === "arastirma" ? D.arastirmalar : D.takipler)[i].ad : null;
+    await api("/api/ayarlar", {[tur === "arastirma" ? "arastirmalar" : "takipler"]: liste, _damga: D.damga,
+      ...(tur === "takip" && eski && eski !== o.ad ? {_ad_degisti: {eski, yeni: o.ad}} : {})});
+    await yukle();
+    // Kayıt yapıldı; iş başlatılamazsa (başka bir iş sürüyor) form kilitli kalmasın, listeye dönülsün
+    if (calis) { if (!await calistir(tur, [o.ad])) git(tur === "arastirma" ? "arastirmalar" : "takipler"); }
+    else { tost("Kaydedildi."); git(tur === "arastirma" ? "arastirmalar" : "takipler"); }
+  } catch (e) {
+    tost(e.message, true); const k = $("#kaydet"); if (k) k.disabled = $("#kaydet2").disabled = false;
+    if (e.message.includes("başka bir sekmede")) { await yukle(); git(tur === "arastirma" ? "arastirmalar" : "takipler"); }
+  }
+}
+async function sil(tur, i) {
+  const liste = JSON.parse(JSON.stringify(tur === "arastirma" ? D.arastirmalar : D.takipler)), ad = liste[i].ad;
+  if (!await onay(`“${ad}” silinsin mi?`, "Kayıt listeden kaldırılır. Daha önce üretilen rapor ve dosyalar silinmez.", "Sil", true)) return;
+  liste.splice(i, 1);
+  try { await api("/api/ayarlar", {[tur === "arastirma" ? "arastirmalar" : "takipler"]: liste, _damga: D.damga}); tost("Silindi: " + ad); await yukle(); git(tur === "arastirma" ? "arastirmalar" : "takipler"); }
+  catch (e) { tost(e.message, true); if (e.message.includes("başka bir sekmede")) { await yukle(); git(tur === "arastirma" ? "arastirmalar" : "takipler"); } }
+}
+async function yedekDon() {
+  if (!await onay("Önceki ayarlara dönülsün mü?", "Son kayıttan önceki araştırma ve takip listesi geri gelir.", "Geri dön")) return;
+  try { await api("/api/yedekten-don", {}); tost("Önceki ayarlara dönüldü."); yukle(); } catch (e) { tost(e.message, true); }
+}
+async function ac(v) { try { await api("/api/ac", v); } catch (e) { tost(e.message, true); } }
+
+/* ---------- çalıştırma / etkinlik ---------- */
+async function calistir(tur, adlar) {
+  try { await api("/api/calistir", {tur, adlar}); IS = {calisiyor: true, baslik: "Başlıyor…", ilk_satir: LOGN}; isCubugu(); git("etkinlik"); logCek(); return true; }
+  catch (e) { tost(e.message, true); return false; }
+}
+function sEtkinlik() {
+  const is = IS, gecen = is.basladi ? Math.round((is.bitti || Date.now()/1000) - is.basladi) : 0;
+  const rz = !is.tur ? `<span class="rz">Bekliyor</span>` : is.calisiyor ? `<span class="rz uy"><span class="don" style="width:10px;height:10px;border-width:1.5px"></span>${is.durduruluyor ? "Durduruluyor" : "Çalışıyor"} · <span data-bas="${is.basladi}">${sure(gecen)}</span></span>`
+    : is.basarili ? `<span class="rz ok">${ik("tamam")}Tamamlandı · ${sure(gecen)}</span>` : `<span class="rz hata">${ik("uyari")}Tamamlandı, uyarı var</span>`;
+  const sonRapor = !is.calisiyor && (is.tur === "arastirma" || is.tur === "rapor") && is.yollar?.length && SON ? SON.arastirma.findIndex(r => r.klasor === is.yollar[is.yollar.length - 1]) : -1;
+  return `<div class="baslik"><div><h1>Etkinlik</h1><p>Başlatılan işin canlı akışı. Bu sayfadan ayrılabilirsiniz; iş arka planda sürer.</p></div></div>
+  <div class="kart blok"><div class="blok-bas"><div><h2>${esc(is.baslik || "Henüz bir iş başlatılmadı")}</h2><div style="margin-top:8px">${rz}</div></div>
+    <div class="sag">${is.calisiyor && is.tur === "arastirma" ? `<button class="btn tehlike" id="durdur" onclick="durdur()" ${is.durduruluyor ? "disabled" : ""} title="O an indirilen konu bitince durur; şimdiye kadar alınanlarla rapor yazılır, sonra kaldığı yerden devam ettirebilirsiniz">${ik("kapat")}${is.durduruluyor ? "Durduruluyor…" : "Durdur"}</button>` : ""}
+      ${sonRapor >= 0 ? `<button class="btn ana t-rapor-gor" onclick="raporAc(${sonRapor})">${ik("dosya")}Raporu görüntüle</button>` : ""}
+      ${!is.calisiyor && is.yollar?.length ? `<button class="btn t-klasor-ac" onclick="ac({yol:IS.yollar[IS.yollar.length-1]})">${ik("klasor")}Klasörü aç</button>` : ""}
+      ${!is.calisiyor && is.tur === "takip" ? `<button class="btn" onclick="RSEKME2='takip';git('raporlar')">${ik("dosya")}Takip dosyaları</button>` : ""}</div></div>
+    ${is.sonuc ? `<div class="not ${is.basarili ? "ok" : "uy"}" style="margin:14px 0 0">${ik(is.basarili ? "tamam" : "uyari")}<div>${esc(is.sonuc)}</div></div>` : ""}
+    <div class="gunluk" id="gunluk" style="margin-top:14px"></div></div>`;
+}
+async function durdur() {
+  try { await api("/api/durdur", {}); IS.durduruluyor = true; ciz(); tost("Durduruluyor: o an indirilen konu bitince durup şimdiye kadar alınanlarla rapor yazılacak."); }
+  catch (e) { tost(e.message, true); }
+}
+function logCiz(asagi) {
+  const g = $("#gunluk"); if (!g) return;
+  const altta = g.scrollHeight - g.scrollTop - g.clientHeight < 40, ilk = IS.ilk_satir || 0;
+  const s = LOG.filter(x => x.n > ilk);
+  g.innerHTML = s.length ? s.map(x => `<div class="${esc(x.seviye)}"><span class="s">${esc(x.saat)}</span>${esc(x.metin)}</div>`).join("") : '<span style="color:#5c5c5c">Henüz kayıt yok.</span>';
+  if (altta || asagi) g.scrollTop = g.scrollHeight;
+}
+function isCubugu() {
+  const c = $("#is"), goster = IS.calisiyor || (IS.bitti && Date.now()/1000 - IS.bitti < 15);
+  c.classList.toggle("gor", !!goster && SAYFA !== "etkinlik");
+  $("#is-don").style.display = IS.calisiyor ? "" : "none";
+  $("#is-b").textContent = IS.calisiyor ? IS.baslik : IS.baslik || "";
+  const son = LOG.filter(x => x.n > (IS.ilk_satir || 0)).slice(-1)[0];
+  $("#is-s").textContent = IS.calisiyor ? (son ? son.metin : "Başlıyor…") : IS.sonuc || "";
+}
+let CEKILIYOR = false;
+async function logCek() {
+  if (CEKILIYOR) return; CEKILIYOR = true;
+  let j; try { j = await api("/api/gunluk?n=" + LOGN); } catch { return; } finally { CEKILIYOR = false; }
+  const yeni = j.satirlar.filter(x => x.n > LOGN);
+  const onceki = IS.calisiyor;
+  IS = j.is || {calisiyor: false};
+  if (yeni.length) { LOG.push(...yeni); LOGN = yeni[yeni.length - 1].n; if (LOG.length > 4000) LOG = LOG.slice(-4000); }
+  isCubugu();
+  if (onceki && !IS.calisiyor) { tost(IS.sonuc || "İş bitti.", !IS.basarili); await yukle(); }
+  else if (SAYFA === "etkinlik" && (yeni.length || onceki !== IS.calisiyor || !!$("#durdur")?.disabled !== !!IS.durduruluyor)) { const k = $("#gunluk")?.scrollTop; ciz(); }
+}
+
+/* ---------- raporlar ---------- */
+let RSEKME2 = "arastirma";
+function sRaporlar() {
+  const rp = SON ? SON.arastirma : [], tk = SON ? SON.takip : [];
+  return `<div class="baslik"><div><h1>Raporlar</h1><p>Araştırma raporları ve takip dosyaları. Hepsi bilgisayarınızdaki <b>Sonuçlar</b> klasöründe.</p></div>
+    <div class="eylem"><button class="btn t-sonuclar" onclick="ac({yol:D.cikti_klasoru})">${ik("klasor")}Sonuçlar klasörünü aç</button></div></div>
+  <div class="sekme"><button class="${RSEKME2 === "arastirma" ? "on" : ""}" onclick="RSEKME2='arastirma';ciz()">${ik("dosya")}Araştırma raporları <span style="color:var(--dim)">${rp.length}</span></button>
+    <button class="${RSEKME2 === "takip" ? "on" : ""}" onclick="RSEKME2='takip';ciz()">${ik("zil")}Takip dosyaları <span style="color:var(--dim)">${tk.length}</span></button></div>
+  <div class="kart" style="padding:4px 8px">${RSEKME2 === "arastirma"
+    ? (rp.length ? `<table><thead><tr><th>Araştırma</th><th>Tarih</th><th class="sagda">Konu</th><th class="sagda">Yorum</th><th>Durum</th><th></th></tr></thead><tbody>${rp.map((r, i) => `<tr class="tikla" onclick="raporAc(${i})">
+        <td><b>${esc(r.ad)}</b></td><td>${tarih(r.zaman)} <span style="color:var(--dim)">· ${once(r.zaman)}</span></td>
+        <td class="sagda num">${r.ozet.konu != null ? sayi(r.ozet.konu) : "—"}</td><td class="sagda num">${r.ozet.yorum != null ? sayi(r.ozet.yorum) : "—"}</td>
+        <td><span class="rz ok">${ik("tamam")}Tamamlandı</span></td><td class="sagda"><button class="btn k">Aç ${ik("sag")}</button></td></tr>`).join("")}</tbody></table>`
+      : `<div class="bos" style="margin:12px 4px">${ik("dosya")}Henüz rapor yok. Bir araştırmayı çalıştırınca burada görünür.</div>`)
+    : (tk.length ? `<table><thead><tr><th>Takip</th><th>Tarama</th><th class="sagda">Boyut</th><th></th></tr></thead><tbody>${tk.map((t, i) => `<tr>
+        <td><b>${esc(t.ad)}</b></td><td>${tarih(t.zaman)} <span style="color:var(--dim)">· ${once(t.zaman)}</span></td><td class="sagda num">${sayi(Math.max(1, Math.round(t.boyut/1024)))} KB</td>
+        <td class="sagda"><div style="display:inline-flex;gap:6px"><a class="btn k" target="_blank" href="/dosya?yol=${encodeURIComponent(t.dosya)}">${ik("goz")}Görüntüle</a>
+          <a class="btn k" href="/dosya?indir=1&yol=${encodeURIComponent(t.dosya)}">${ik("indir")}İndir</a>
+          <button class="btn k" onclick="kopyala(SON.takip[${i}].dosya)">${ik("kopya")}Kopyala</button></div></td></tr>`).join("")}</tbody></table>`
+      : `<div class="bos" style="margin:12px 4px">${ik("zil")}Henüz takip dosyası yok. Takip taraması yeni içerik bulduğunda burada görünür.</div>`)}</div>`;
+}
+let RSEKME = "genel", MDMETIN = null;
+function raporDosya(uz) { const f = PARAM.dosyalar.find(d => d.toLowerCase().endsWith(uz)); return f ? PARAM.klasor + (PARAM.klasor.includes("/") ? "/" : "\\") + f : ""; }
+function raporAc(i) { MDMETIN = null; git("rapor", SON.arastirma[i]); }
+async function kopyala(yol) {
+  try {
+    const r = await fetch("/dosya?yol=" + encodeURIComponent(yol)); const t = await r.text();
+    await navigator.clipboard.writeText(t); tost("Tüm içerik panoya kopyalandı. Yapay zekâ aracınıza yapıştırabilirsiniz.");
+  } catch { tost("Kopyalanamadı; “İndir” ile dosyayı alın.", true); }
+}
+function sRapor() {
+  const r = PARAM, o = r.ozet || {}, md = r.md, tok = Math.round((r.md_boyut || 0) / 4.2);
+  const dosya = n => r.dosyalar.find(d => d.toLowerCase().endsWith(n));
+  const kay = Object.entries(o.kaynaklar || {});
+  const ust = `<button type="button" class="geri" data-git="raporlar">${ik("geri")}Raporlar</button>
+  <div class="baslik"><div><h1>${esc(r.ad)}</h1><p>${o.sorgular ? esc(o.sorgular.join(" · ")) + " · " : ""}${kay.map(([k]) => esc(k)).join(", ")}${kay.length ? " · " : ""}${tarih(r.zaman)}</p></div>
+    <div class="eylem">${(D.arastirmalar || []).some(a => a.ad === r.ad) ? `<button class="btn t-yeniden" onclick="calistir('arastirma',[PARAM.ad])">${ik("yenile")}Yeniden çalıştır</button>` : ""}
+      <button class="btn t-klasor" onclick="ac({yol:PARAM.klasor})">${ik("klasor")}Klasör</button></div></div>
+  ${md ? `<div class="kart dosya">${ik("dosya")}<div style="min-width:0"><b>${esc(md.split(/[\\/]/).pop())}</b><small class="num">${o.konu != null ? sayi(o.konu) + " konu · " + sayi(o.yorum) + " yorum · " : ""}~${kisa(tok)} token</small></div>
+    <div class="sag"><a class="btn ana k" href="/dosya?indir=1&yol=${encodeURIComponent(md)}">${ik("indir")}İndir</a>
+      <button class="btn k t-kopya" onclick="kopyala(PARAM.md)">${ik("kopya")}Tümünü kopyala</button>
+      ${dosya(".docx") ? `<button class="btn k t-word" onclick="ac({yol:raporDosya('.docx')})">${ik("dosya")}Word</button>` : ""}
+      ${dosya(".html") ? `<button class="btn k t-okuma" onclick="ac({yol:raporDosya('.html')})">${ik("dis")}Okuma görünümü</button>` : ""}
+      <button class="btn sade k" onclick="RSEKME='dosya';ciz()">${ik("goz")}Görüntüle</button></div></div>` : ""}
+  <div class="sekme">${[["genel","etkinlik","Genel bakış"],["konular","liste","Konular"],["dosya","dosya","Tek dosya"],["kaynaklar","sohbet","Kaynaklar"]].map(([k, i, t]) => `<button class="${RSEKME === k ? "on" : ""}" onclick="RSEKME='${k}';ciz()">${ik(i)}${t}</button>`).join("")}</div>`;
+  if (o.konu == null) return ust + `<div class="not">${ik("uyari")}<div>Bu rapor panelden önceki sürümle üretildi; grafik ayrıntısı yok. Dosyayı yukarıdan indirebilir ya da araştırmayı yeniden çalıştırabilirsiniz.</div></div>`;
+  if (RSEKME === "konular") return ust + `<div class="kart" style="padding:4px 8px"><table><thead><tr><th>#</th><th>Konu</th><th>Kaynak</th><th>Açılış</th><th class="sagda">Yorum</th><th></th></tr></thead><tbody>
+    ${(o.konular || []).map((k, i) => `<tr><td style="color:var(--dim)" class="num">${i + 1}</td><td><b>${esc(k.baslik)}</b></td><td style="color:var(--muted)">${esc(k.kaynak)}</td><td style="color:var(--muted)">${gun(k.tarih)}</td><td class="sagda num">${sayi(k.yorum)}</td>
+      <td class="sagda"><a class="btn sade k" href="${esc(/^https?:\/\//i.test(k.url) ? k.url : "#")}" target="_blank" rel="noopener" title="Kaynakta aç">${ik("dis")}</a></td></tr>`).join("")}</tbody></table></div>`;
+  if (RSEKME === "dosya") {
+    if (MDMETIN == null && md) fetch("/dosya?yol=" + encodeURIComponent(md)).then(x => x.text()).then(t => { MDMETIN = t; if (SAYFA === "rapor" && RSEKME === "dosya") ciz(); });
+    return ust + `<div class="kart blok"><div class="blok-bas"><div><h2>Tek dosya</h2><div class="alt">Yapay zekâ aracınıza vereceğiniz dosyanın içeriği</div></div>
+      <div class="sag"><button class="btn k" onclick="kopyala(PARAM.md)">${ik("kopya")}Tümünü kopyala</button></div></div>
+      <div class="metin">${MDMETIN == null ? "Yükleniyor…" : esc(MDMETIN.length > 400000 ? MDMETIN.slice(0, 400000) + "\n\n… (devamı dosyada)" : MDMETIN)}</div></div>`;
+  }
+  if (RSEKME === "kaynaklar") return ust + `<div class="kart" style="padding:4px 8px"><table><thead><tr><th>Kaynak</th><th>Durum</th><th class="sagda">Bulunan aday</th><th class="sagda">Rapora giren konu</th><th class="sagda">Yorum</th><th class="sagda">Süre</th></tr></thead><tbody>
+    ${kay.map(([ad, k]) => `<tr><td><b>${esc(ad)}</b></td><td>${k.durum === "erisilemedi" ? `<span class="rz hata" title="${esc(k.hata || "")}">${ik("uyari")}Erişilemedi</span>` : `<span class="rz ok">${ik("tamam")}Tamam</span>`}</td>
+      <td class="sagda num">${sayi(k.bulunan)}</td><td class="sagda num">${sayi(k.konu)}</td><td class="sagda num">${sayi(k.yorum)}</td><td class="sagda">${sure(k.sure_sn)}</td></tr>`).join("")}</tbody></table></div>`;
+  const ay = (o.aylik || []).map(([a, v]) => [AY[+a.slice(5) - 1] + " " + a.slice(2, 4), v]);
+  return ust + `<div class="kpi">
+    <div class="kart"><div class="e">${ik("ara")}Bulunan aday</div><div class="d num">${sayi(o.bulunan)}</div><div class="a">${sayi(o.elenen)} filtre dışında</div></div>
+    <div class="kart"><div class="e">${ik("liste")}Rapora giren konu</div><div class="d num">${sayi(o.konu)}</div><div class="a">${sayi(o.tekrar_konu)} tekrar elendi</div></div>
+    <div class="kart"><div class="e">${ik("yorum")}Toplanan yorum</div><div class="d num">${sayi(o.yorum)}</div><div class="a">${sayi(o.tekrar_yorum)} tekrar · ${sayi(o.silinen)} silinmiş · ${sayi(o.bot)} bot ayıklandı</div></div>
+    <div class="kart"><div class="e">${ik("katman")}Kaynak</div><div class="d num">${kay.length}</div><div class="a">${kay.filter(k => k[1].durum === "erisilemedi").length ? "bazılarına erişilemedi" : "hepsi hatasız"}</div></div>
+    <div class="kart"><div class="e">${ik("sure")}Süre</div><div class="d num">${sure(o.sure_sn)}</div><div class="a">bitiş ${tarih(r.zaman)}</div></div></div>
+  <div class="izgara">
+    <div class="kart blok"><h2>Anahtar kelimeler kaç yorumda geçiyor</h2><div class="alt">Toplanan içerikte her kelimenin geçtiği yorum sayısı (Türkçe harf duyarsız, ek alır).</div>${yatay(o.kelimeler, "Kelime eşleşmesi yok.")}</div>
+    <div class="kart blok"><h2>En çok yorum alan konular</h2><div class="alt">Rapordaki yorum sayısı</div>${yatay(o.en_cok_yorum, "Konu yok.")}</div>
+    <div class="kart blok"><h2>Konuların açılış tarihine göre dağılımı</h2><div class="alt">Aylık konu sayısı</div>${dikey(ay, "Tarih bilgisi yok.")}</div>
+    <div class="kart blok"><h2>Yorum oy dağılımı</h2><div class="alt">Yorumların aldığı oy (Reddit puanı / forum beğenisi)</div>${dikey(o.puan, "Oy bilgisi yok.")}</div></div>`;
+}
+
+/* ---------- otomatik takip ---------- */
+function sOtomatik() {
+  const o = OTO;
+  const ust = `<div class="baslik"><div><h1>Otomatik takip</h1><p>Takipleriniz siz programı açmadan, arka planda belirli aralıklarla taranır. Yeni içerik Raporlar › Takip dosyaları’na düşer.</p></div></div>`;
+  if (!o) { api("/api/otomatik").then(x => { OTO = x; if (SAYFA === "otomatik") ciz(); }).catch(() => {}); return ust + `<div class="kart blok">Yükleniyor…</div>`; }
+  if (!o.destek) return ust + `<div class="bos">Otomatik takip yalnızca Windows’ta kullanılabilir.</div>`;
+  if (o.hata) return ust + `<div class="not hata">${ik("uyari")}<div>${esc(o.hata)}</div></div>`;
+  const tk = (D.takipler || []).filter(t => t.aktif !== false);
+  const son = Math.max(0, ...Object.values(D.son_takip || {}));
+  return ust + `${!tk.length ? `<div class="not uy">${ik("uyari")}<div>Aktif takip yok. Önce <a href="#" onclick="git('form',{tur:'takip',i:-1});return false">bir takip ekleyin</a>.</div></div>` : ""}
+  ${o.tasinmis ? `<div class="not uy">${ik("uyari")}<div>Program başka bir klasöre taşınmış. Otomatik takibin çalışmaya devam etmesi için aşağıdan <b>Kaydet</b>’e bir kez basın.</div></div>` : ""}
+  <div class="izgara">
+    <div class="kart blok"><h2>Durum</h2><div class="alt">&nbsp;</div>
+      <div class="satir"><span class="ac">Otomatik takip</span><span class="sag">${o.kurulu ? `<span class="rz ok">${ik("tamam")}Açık</span>` : `<span class="rz">Kapalı</span>`}</span></div>
+      ${o.kurulu ? `<div class="satir"><span class="ac">Sıklık</span><span class="sag">${o.saat || "?"} saatte bir</span></div>
+      <div class="satir"><span class="ac">Sonraki tarama</span><span class="sag">${esc(o.sonraki || "—")}</span></div>
+      <div class="satir"><span class="ac">Son tarama</span><span class="sag">${son ? tarih(son) + " · " + once(son) : "henüz yok"}</span></div>` : ""}
+      <div class="satir"><span class="ac">Taranan takipler</span><span class="sag" style="text-align:right">${tk.length ? esc(tk.map(t => t.ad).join(", ")) : "—"}</span></div></div>
+    <div class="kart blok"><h2>${o.kurulu ? "Ayarla" : "Aç"}</h2><div class="alt">Ne sıklıkla taransın?</div>
+      ${secim("oto", o.sikliklar.map(s => [String(s), s === 24 ? "Günde bir" : s + " saatte bir"]), String(o.saat || 3))}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn ana" onclick="otoKur()" ${tk.length ? "" : "disabled"}>${o.kurulu ? "Kaydet" : "Otomatik takibi aç"}</button>
+        ${o.kurulu ? `<button class="btn t-dene" onclick="calistir('dene',[])">${ik("oynat")}Şimdi bir kez dene</button><button class="btn sade tehlike" onclick="otoKaldir()">Kapat</button>` : ""}</div>
+      <div class="not" style="margin:16px 0 0">${ik("uyari")}<div>Bilgisayar açık ve Windows oturumunuz açıkken çalışır; ekranın kilitli olması sorun değil. Bilgisayar kapalıyken kaçan tarama, açılınca yapılır. Bu paneli kapatmanız otomatik takibi etkilemez.</div></div></div>
+  </div>`;
+}
+async function otoKur() {
+  const s = parseInt((document.querySelector("input[name=oto]:checked") || {}).value || "3", 10);
+  try { await api("/api/otomatik", {islem: "kur", saat: s}); OTO = await api("/api/otomatik"); tost("Otomatik takip açık: " + (s === 24 ? "günde bir" : s + " saatte bir") + ". İlk tarama bir sonraki tam saatte."); yukle(); }
+  catch (e) { tost(e.message, true); }
+}
+async function otoKaldir() {
+  if (!await onay("Otomatik takip kapatılsın mı?", "Takipleriniz silinmez; yalnızca kendiliğinden taranmaları durur. İstediğiniz zaman yeniden açabilirsiniz.", "Kapat", true)) return;
+  try { await api("/api/otomatik", {islem: "kaldir"}); OTO = await api("/api/otomatik"); tost("Otomatik takip kapatıldı."); yukle(); } catch (e) { tost(e.message, true); }
+}
+
+/* ---------- ayarlar ---------- */
+function sAyarlar() {
+  const g = D.genel || {};
+  return `<div class="baslik"><div><h1>Ayarlar</h1><p>Tüm araştırma ve takipler için geçerli.</p></div></div>
+  <form class="kart form-kart" id="g" onsubmit="return false">
+    <div class="fbol"><div class="fb"><h3>Kayıt yeri</h3><p>Raporların kaydedileceği klasör.</p></div><div class="alanlar"><div class="alan t"><label>Sonuçlar klasörü</label>
+      <input class="gir" name="cikti" value="${esc(g.cikti_klasoru || "Sonuçlar")}"><span class="ip">“Sonuçlar” = programın yanındaki klasör. Başka bir yer için tam yol yazın (ör. D:\\Araştırmalar).</span></div></div></div>
+    <div class="fbol"><div class="fb"><h3>Gizlilik</h3><p>Raporlarda kullanıcı adları.</p></div><div class="alanlar"><div class="alan t">
+      <label class="anahtar"><input type="checkbox" name="maske" ${g.kullanici_maskele === false ? "" : "checked"}><span>Kullanıcı adlarını gizle (“Kullanıcı 1, 2…” olarak yazılır)</span></label></div></div></div>
+    <div class="fbol"><div class="fb"><h3>Büyük raporlar</h3><p>Yapay zekâ aracı tek dosyayı kabul etmezse.</p></div><div class="alanlar"><div class="alan"><label>Bölüm boyutu (karakter)</label>
+      <input class="gir num" type="number" name="parca" min="20000" step="10000" value="${g.parca_karakter || 300000}"><span class="ip">Rapor bu boyutu aşarsa ayrıca bölümlere ayrılmış hâli de yazılır.</span></div></div></div>
+    <div class="form-alt"><button type="button" class="btn ana" onclick="genelKaydet()">Kaydet</button></div></form>
+  <div class="kart blok" style="margin-top:12px"><h2>Yedek ve klasörler</h2><div class="alt">Her kayıttan önce bir önceki ayarlar otomatik yedeklenir.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn t-yedek" onclick="yedekDon()" ${D.yedek_var ? "" : "disabled"}>${ik("yenile")}Önceki ayarlara dön</button>
+      <button class="btn" onclick="ac({ne:'ayar'})">${ik("klasor")}Program klasörü</button><button class="btn t-kayit" onclick="ac({ne:'kayit'})">${ik("klasor")}Kayıt dosyaları</button></div></div>`;
+}
+async function genelKaydet() {
+  const f = $("#g");
+  try { await api("/api/ayarlar", {genel: {cikti_klasoru: f.elements.cikti.value.trim().replace(/^["']+|["']+$/g, "").trim() || "Sonuçlar", kullanici_maskele: f.elements.maske.checked, parca_karakter: parseInt(f.elements.parca.value, 10) || 300000}});
+    tost("Kaydedildi."); yukle(); } catch (e) { tost(e.message, true); }
+}
+
+/* ---------- tanıtım turları ---------- */
+// Her sayfanın kendi turu var; "?" bulunulan sayfanın turunu açar. Bir sayfaya ilk gelişte turu bir kez kendiliğinden açılır
+// ("Sayfa turlarını kapat" denirse açılmaz). Hedefi sayfada hiç olmayan adım atlanır (ör. boş liste, çalışmayan iş).
+const KELIME = '#f .alan:has(.chips[data-ad=sorgular])', HARIC = '#f .alan:has(.chips[data-ad=haric])';
+const TURLAR = {
+  genel: [
+    {b: "Hoş geldiniz 👋", m: "Bu program Reddit'te, forumlarda ve Hacker News'te bir konu hakkında konuşulanları bulur, konuların içindeki tüm yorumları toplar ve hepsini tek bir rapor dosyasında birleştirir. Bu tur genel düzeni gösterir; her sayfanın ayrıca kendi ayrıntılı turu var."},
+    {sec: '.nav[data-git="yeni"]', b: "1 · Yeni araştırma", m: "Her şey buradan başlar: aranacak kelimeleri yazın, kaynak kartlarından nerede aranacağını seçin ve “Kaydet ve çalıştır”a basın. Formu ilk açtığınızda her alanı tek tek anlatan bir tur açılır."},
+    {sec: "#hizli", b: "Hızlı başlat", m: "Daha da kısa yol: bir Reddit arama adresini ya da forum adresini buraya yapıştırın veya sadece kelimeyi yazıp Enter'a basın. Form sizin için doldurulur, siz yalnızca kontrol edip başlatırsınız."},
+    {sec: ".kpi", b: "Özet sayılar", m: "Kaç araştırmanız olduğu, toplam kaç konu ve yorum toplandığı, kaç takibiniz olduğu. Yorum sayısı tekrarlar, silinmiş mesajlar ve botlar ayıklandıktan sonraki sayıdır."},
+    {sec: '.nav[data-git="arastirmalar"]', b: "2 · Araştırmalar", m: "Kaydettiğiniz araştırmalar burada durur. Tek tıkla yeniden çalıştırır ya da düzenlersiniz. Yarıda kalan bir araştırma da burada “Devam et” düğmesiyle görünür."},
+    {sec: '.nav[data-git="raporlar"]', b: "3 · Raporlar", m: "Hazır raporlar burada. Açın, “Tümünü kopyala” ile yapay zekâ aracınıza yapıştırın ya da dosya olarak indirin. Word ve grafikli okuma görünümü de var."},
+    {sec: '.nav[data-git="takipler"]', b: "Takipler", m: "Bir forumu ya da konuyu sürekli izlemek için. Her taramada yalnızca son taramadan bu yana gelen yeni konu ve yorumlar yazılır; tekrar yok."},
+    {sec: '.nav[data-git="otomatik"]', b: "Otomatik takip", m: "Takiplerinizi program kapalıyken bile düzenli aralıklarla (ör. 3 saatte bir) taratır. Tek tıkla açılır, tek tıkla kapanır."},
+    {sec: '.nav[data-git="etkinlik"]', b: "Etkinlik", m: "Çalışan işin adım adım canlı akışı. Uzun süren bir araştırmayı buradan “Durdur”la kesebilirsiniz; o ana kadar toplananlarla rapor yazılır."},
+    {sec: '.nav[data-git="ayarlar"]', b: "Ayarlar", m: "Raporların kaydedileceği klasör, kullanıcı adlarını gizleme, büyük raporları bölme ve bir sorun olursa kayıt dosyaları."},
+    {sec: "#kaynaklar", b: "Kaynaklar", m: "Programın veri topladığı siteler. Hepsi aktif ve kullanıma hazır. Bir kaynağa tıklayınca o kaynakla yeni araştırma açılır; listede olmayan bir forum için bölüm adresini yapıştırmanız yeterli."},
+    {sec: "#tema", b: "Açık / koyu tema", m: "Göz zevkinize göre açık ya da koyu görünüme geçin. Seçiminiz hatırlanır."},
+    {sec: "#kapat", b: "Programı kapat", m: "Programı kapatır. Tarayıcı sekmesini kapatmanız da yeterli; program birkaç dakika içinde kendini kapatır. Otomatik takip bundan etkilenmez."},
+    {sec: "#yardim", b: "Her sayfanın kendi turu", m: "Hangi sayfadaysanız soru işareti o sayfanın turunu açar. Bir şeyin ne işe yaradığını unutursanız oradan bakabilirsiniz."},
+    {b: "Hazırsınız 🎯", m: "İlk araştırmanızı başlatmaya ne dersiniz? Örnek araştırmalar “Araştırmalar” sayfasında hazır duruyor; birini çalıştırarak da deneyebilirsiniz.", son: true},
+  ],
+  form: [
+    {b: "Yeni araştırma formu", m: "Üç bölüm var: Ne aranacak, Nerede aranacak ve Filtreler. Doldurup “Kaydet ve çalıştır”a basmanız yeterli; gerisini program yapar. Her alanı sırayla gösterelim."},
+    {sec: KELIME, b: "Aranacak kelimeler", m: "Kelimeyi yazıp Enter'a basın; her biri bir etiket olur. Her etiket ayrı aranır, sonuçlar birleşir, aynı konu iki kez gelmez. Virgülle ayrılmış bir listeyi yapıştırırsanız hepsi tek seferde eklenir."},
+    {sec: KELIME, b: "Nasıl yazmalı?", m: "Uzun cümle yerine 2-3 kelimelik kısa ifadeler en iyi sonucu verir: “teknik analiz kitap”, “teknik analiz kanal”. nasıl, hangi, için gibi soru kelimeleri sayılmaz; büyük-küçük harf ve Türkçe ekler sorun olmaz (eğitim → eğitimi). Konu, kelimeler başlığında geçiyorsa alınır."},
+    {sec: '#f .alan:has([name=ad])', b: "Ad", m: "Araştırmanın listede ve Sonuçlar klasöründe görünecek adı. Boş bırakırsanız ilk kelimeden ve kaynaktan otomatik verilir. Amacınızı anlatan bir ad verin (ör. “TA eğitim kaynakları”); sonra tek tıkla yeniden çalıştırırsınız."},
+    {sec: '#f .alan:has([name=aktif])', b: "Aktif", m: "Kapalıysa araştırma silinmez, yalnızca “Hepsini çalıştır”da atlanır."},
+    {sec: "#f details.kgrup", b: "Kaynak kartları", m: `Konulara göre gruplanmış ${KAYNAK_SAYISI} hazır kaynak. Grubun başlığına tıklayınca açılır; karta tıklayınca seçilir, tekrar tıklayınca kaldırılır. İstediğiniz kadar kart seçebilirsiniz.`},
+    {sec: "#f details.kgrup", b: "Kartın türü", m: "Kartın altındaki yazı türünü söyler: “Reddit · …” bir topluluk, “Forum · …” bir forum bölümüdür. “Global” gruplar İngilizcedir; oralarda İngilizce kelimeyle arayın, Türkçe kelimeyle sonuç çıkmaz."},
+    {sec: "#k-ozet", b: "Seçim özeti ve süre", m: "Kaç kaynak seçtiğiniz ve tahmini süre. Siteleri yormamak ve engellenmemek için istekler arasında beklenir; tahmin çoğunlukla gerçek süreden uzundur."},
+    {sec: "#f details.ek", ac: () => { const d = $("#f details.ek"); if (d) d.open = true; }, b: "Listede olmayan kaynak", m: "Reddit topluluğunun adını ya da forum BÖLÜMÜNÜN adresini yapıştırın. DonanımHaber'de “Finans Forumları” gibi bir kategori adresi verirseniz altındaki tüm bölümler taranır. Eklediğiniz kaynak bir dahaki sefere en üstte “Kaynaklarım” kartı olur; adresi tekrar yazmazsınız."},
+    {sec: '#f .alan:has(.chips[data-ad=forum_kelimeleri])', ac: () => { const d = $("#f details.ek"); if (d) d.open = true; }, b: "Forum başlık kelimeleri", m: "Techolay ve DonanımHaber'in kendi araması yok; program bölümün konu listesini tarar. Başlığında buradaki kelimelerden biri geçen konular da alınır (ör. öneri, tavsiye, hangi)."},
+    {sec: '#f .alan:has(input[name=tarih])', b: "Tarih aralığı", m: "Yalnızca bu aralıkta açılmış konular alınır. “Özel aralık” ile 01.01.2025 - 30.06.2025 gibi kendi aralığınızı yazabilirsiniz."},
+    {sec: '#f .alan:has([name=konu_sayisi])', b: "Kaynak başına en çok konu", m: "Her kaynaktan en fazla kaç konu alınacağı. Yüksek sayı daha kapsamlıdır ama daha uzun sürer ve dosya büyür (yapay zekâ aracınızda daha çok token)."},
+    {sec: '#f .alan:has([name=min_yorum])', b: "En az yorum", m: "Az konuşulmuş konuları eler. Ör. 5 yazarsanız 5'ten az yorumu olan konu rapora girmez. 0 = hepsi."},
+    {sec: '#f .alan:has(input[name=siralama])', b: "Konular neye göre seçilsin", m: "Konu sayısı sınırına takılınca hangilerinin seçileceği: en alakalı, en çok yorum alan ya da en yeni."},
+    {sec: HARIC, b: "Hariç tutulacak kelimeler", m: "Başlığında ya da ilk mesajında bu kelimeler geçen konular alınmaz (ör. kripto, meme). Ekleri de yakalar: “altın” yazarsanız “altında” geçen konu da elenir."},
+    {sec: "#kaydet", b: "Kaydet", m: "Yalnızca kaydeder; Araştırmalar sayfasından istediğiniz zaman çalıştırırsınız."},
+    {sec: "#kaydet2", b: "Kaydet ve çalıştır", m: "Kaydeder ve hemen başlatır. Etkinlik sayfasında canlı ilerlemeyi görürsünüz; bitince rapor Raporlar'a düşer."},
+  ],
+  takipform: [
+    {b: "Takip nedir?", m: "Araştırma bir kerelik fotoğraftır; takip ise sürekli izlemedir. Her tarama yalnızca bir önceki taramadan bu yana gelen YENİ konu ve yorumları ayrı bir dosyaya yazar, eskileri tekrar etmez."},
+    {sec: KELIME, b: "Takip edilecek kelimeler", m: "Konu başlığında, metninde ya da yorumda bu kelimeler geçen yeni içerik alınır. Her kelimeyi yazıp Enter'a basın."},
+    {sec: '#f .alan:has([name=ad])', b: "Ad", m: "Takip dosyaları Sonuçlar\\Takip\\<bu ad> klasörüne yazılır."},
+    {sec: "#f details.kgrup", b: "Nerede takip edilsin", m: "Kartlara tıklayarak kaynakları seçin. Listede olmayan topluluk ya da forum bölümü için aşağıdaki “+ Listede olmayan kaynak ekle”yi açın."},
+    {sec: '#f .alan:has(input[name=baslangic])', b: "İlk tarama", m: "Yalnızca ilk taramada ne kadar geriye bakılacağı. Sonraki taramalar hep bir öncekinden bu yana gelenleri alır; arada geçen süre ne olursa olsun bir şey kaçmaz."},
+    {sec: '#f .alan:has([name=min_yorum])', b: "En az yorum", m: "0 = yeni konu hemen girer. 5 = konu 5 yoruma ulaştığında girer."},
+    {sec: HARIC, b: "Hariç kelimeler", m: "Bu kelimelerin geçtiği konular ve tek tek gelen yorumlar alınmaz."},
+    {sec: "#kaydet2", b: "Kaydet ve tara", m: "Kaydeder ve ilk taramayı başlatır. Düzenli taranması için Otomatik takip sayfasından sıklık seçin."},
+  ],
+  arastirmalar: [
+    {b: "Araştırmalar", m: "Kaydettiğiniz tüm araştırmalar. Bir araştırma bir kez kurulur, istediğiniz kadar çalıştırılır; her çalıştırma ayrı bir rapor olur, eskiler silinmez."},
+    {sec: ".kart.kayit", b: "Araştırma kartı", m: "Adı, aranan kelimeler, kaynaklar ve filtre özeti. Sarı “Yarıda kaldı” rozeti araştırmanın durdurulduğunu ya da program/bilgisayar kapandığı için bitmediğini gösterir."},
+    {sec: ".kart.kayit .btn.mavi", b: "Çalıştır / Devam et", m: "Araştırmayı başlatır. Yarıda kalmış bir araştırmada “Devam et” yazar: 24 saat içinde ve ayarlar değişmediyse önceden alınan konular yeniden indirilmez, kaldığı yerden sürer."},
+    {sec: ".kart.kayit .t-rapor", b: "Toplananlarla rapor", m: "Beklemeden, o ana kadar alınan konularla raporu hemen yazar. Sonra yine “Devam et” diyebilirsiniz."},
+    {sec: ".kart.kayit .t-duzenle", b: "Düzenle", m: "Kelimeleri, kaynakları ve filtreleri değiştirin. Bir sonraki çalıştırma yeni ayarlarla yapılır."},
+    {sec: ".kart.kayit .t-sil", b: "Sil", m: "Kaydı listeden kaldırır; daha önce üretilen raporlar silinmez. Yanlışlıkla sildiyseniz Ayarlar → “Önceki ayarlara dön”."},
+    {sec: ".t-hepsi", b: "Hepsini çalıştır", m: "Aktif olan bütün araştırmaları sırayla çalıştırır; her biri kendi raporunu yazar."},
+  ],
+  raporlar: [
+    {b: "Raporlar", m: "Her çalıştırmanın raporu burada; en yenisi en üstte. Dosyaların hepsi bilgisayarınızda, Sonuçlar klasöründedir."},
+    {sec: ".sekme", b: "İki sekme", m: "Araştırma raporları ve takip taramalarının dosyaları ayrı listelenir."},
+    {sec: "tr.tikla", b: "Bir rapor", m: "Satıra tıklayınca raporun sayfası açılır: sayılar, grafikler, konu listesi, dosyanın içeriği ve indirme düğmeleri."},
+    {sec: ".t-sonuclar", b: "Sonuçlar klasörü", m: "Klasörü Windows Gezgini'nde açar. Her çalıştırma ayrı bir alt klasördür: .md (yapay zekâ için tek dosya), .docx (Word), rapor.html (grafikli okuma görünümü) ve rapor büyükse parcalar klasörü."},
+  ],
+  rapor: [
+    {b: "Rapor sayfası", m: "Bu araştırmadan çıkanların özeti ve dosyaları."},
+    {sec: ".kart.dosya", b: "Tek dosya", m: "Bütün konular ve yorumlar bu .md dosyasında. Yanındaki “token” yaklaşık boyuttur: yapay zekâ aracınıza vereceğiniz metnin ne kadar yer tutacağını gösterir."},
+    {sec: ".kart.dosya .btn.ana", b: "İndir", m: "Dosyayı İndirilenler'e kaydeder. Yapay zekâ aracınıza dosya olarak yükleyebilir ya da Obsidian gibi bir not uygulamasına atabilirsiniz."},
+    {sec: ".t-kopya", b: "Tümünü kopyala", m: "Dosyanın tamamını panoya alır; yapay zekâ aracınızın sohbet kutusuna Ctrl+V ile yapıştırırsınız."},
+    {sec: ".t-word", b: "Word", m: "Aynı raporun başlıklı, içindekiler tablolu Word hâlini açar; okumak ya da yazdırmak için."},
+    {sec: ".t-okuma", b: "Okuma görünümü", m: "Tarayıcıda grafikli, rahat okunan özet sayfası."},
+    {sec: ".icerik .sekme", b: "Sekmeler", m: "Genel bakış: sayılar ve grafikler. Konular: rapordaki her konu ve kaynağında açma bağlantısı. Tek dosya: dosyanın içeriği. Kaynaklar: her kaynaktan kaç konu geldi, erişilemeyen oldu mu."},
+    {sec: ".icerik .kpi", b: "Sayılar", m: "Bulunan aday: sitelerin aramasından gelen konular. Filtre dışında: kelimeleriniz geçmediği, yorum sayısı en az yorumun altında kaldığı, tarih aralığı dışında olduğu, hariç kelime içerdiği ya da kaldırılmış olduğu için elenenler (nedenleri raporun Özet'inde). Altında rapora giren konu, toplanan yorum ve ayıklanan tekrar/silinmiş/bot mesajları."},
+    {sec: ".icerik .izgara .kart.blok", b: "Grafikler", m: "Kelimelerinizin kaç yorumda geçtiği, en çok yorum alan konular, konuların açılış tarihine göre dağılımı ve yorumların aldığı oylar."},
+    {sec: ".t-yeniden", b: "Yeniden çalıştır", m: "Aynı araştırmayı bugün tekrar çalıştırır; yeni bir rapor oluşur, bu rapor silinmez."},
+    {sec: ".t-klasor", b: "Klasör", m: "Bu raporun dosyalarının bulunduğu klasörü açar."},
+  ],
+  takipler: [
+    {b: "Takipler", m: "Sürekli izlediğiniz kelime ve kaynaklar. Her tarama yalnızca bir önceki taramadan bu yana gelen yeni konu ve yorumları ayrı bir dosyaya yazar."},
+    {sec: ".icerik .baslik .btn.ana", b: "Yeni takip", m: "Kelimeleri ve kaynakları seçip bir takip oluşturun."},
+    {sec: ".kart.kayit", b: "Takip kartı", m: "Son tarama zamanı, kelimeler ve kaynaklar. “aktif” rozetli takipler otomatik taramaya dahildir."},
+    {sec: ".kart.kayit .btn.mavi", b: "Şimdi tara", m: "Hemen tarar. İlk taramada başlangıç noktası belirlenir; sonraki her tarama yalnızca yenileri yazar. Yeni bir şey yoksa dosya oluşmaz."},
+    {sec: ".icerik > .not", b: "Otomatik takip", m: "Takiplerin kendiliğinden taranması için Otomatik takip sayfasından açın."},
+    {b: "Takip dosyaları nerede?", m: "Her taramanın dosyası Raporlar → “Takip dosyaları” sekmesinde ve Sonuçlar\\Takip\\<takip adı> klasöründedir."},
+  ],
+  otomatik: [
+    {b: "Otomatik takip", m: "Windows Görev Zamanlayıcı'ya küçük bir görev eklenir; takipleriniz siz programı açmadan, seçtiğiniz aralıkla taranır."},
+    {sec: ".icerik .izgara .kart.blok", b: "Durum", m: "Açık mı, ne sıklıkla, sonraki ve son tarama ne zaman, hangi takipler taranıyor."},
+    {sec: ".icerik .secim", b: "Sıklık", m: "Ne sıklıkla taransın? Sık tarama daha güncel tutar; günde bir genelde yeterlidir."},
+    {sec: ".icerik .izgara .btn.ana", b: "Aç / Kaydet", m: "Otomatik takibi açar ya da sıklık değişikliğini kaydeder. İlk tarama bir sonraki tam saatte yapılır."},
+    {sec: ".t-dene", b: "Şimdi bir kez dene", m: "Zamanlanmış görevi hemen bir kez çalıştırır; düzgün kurulduğunu görmek için."},
+    {sec: ".icerik .izgara .not", b: "Ne zaman çalışır", m: "Bilgisayar açık ve Windows oturumunuz açıkken; ekran kilitliyken de çalışır. Bilgisayar kapalıyken kaçan tarama açılınca yapılır, aradaki konular kaybolmaz."},
+  ],
+  etkinlik: [
+    {b: "Etkinlik", m: "Çalışan işin canlı akışı. Bu sayfadan ayrılabilirsiniz; iş arka planda sürer, ekranın altındaki küçük çubuk ilerlemeyi gösterir."},
+    {sec: ".icerik .kart.blok .rz", b: "Durum", m: "Bekliyor, Çalışıyor (geçen süreyle), Tamamlandı ya da uyarı var."},
+    {sec: "#durdur", b: "Durdur", m: "O an indirilen konu bitince durur ve şimdiye kadar toplananlarla rapor yazar. Araştırmalar'da “Devam et” ile kaldığı yerden sürdürebilirsiniz."},
+    {sec: "#gunluk", b: "Günlük", m: "Adım adım ne yapıldığı: hangi kaynak, kaç aday bulundu, hangi konu indiriliyor. Sarı satırlar uyarıdır; site meşgul olduğunda program bekleyip yeniden dener, bu normaldir."},
+    {b: "Elektrik kesilirse?", m: "Her konu indirildikçe diske kaydedilir. Program ya da bilgisayar kapanırsa, araştırmayı 24 saat içinde yeniden çalıştırdığınızda kaldığı yerden devam eder."},
+    {sec: ".t-rapor-gor", b: "Raporu görüntüle", m: "İş bitince oluşan raporu açar."},
+    {sec: ".t-klasor-ac", b: "Klasörü aç", m: "Oluşan dosyaların klasörünü açar."},
+  ],
+  ayarlar: [
+    {b: "Ayarlar", m: "Buradaki ayarlar tüm araştırma ve takipler için geçerlidir."},
+    {sec: '#g .alan:has([name=cikti])', b: "Sonuçlar klasörü", m: "Raporların kaydedileceği yer. “Sonuçlar” programın yanındaki klasördür; başka bir yer için tam yol yazın (ör. D:\\Araştırmalar)."},
+    {sec: '#g .alan:has([name=maske])', b: "Kullanıcı adlarını gizle", m: "Açıkken raporlarda kullanıcı adları yerine “Kullanıcı 1, 2…” yazılır; kimin kime cevap verdiği yine anlaşılır."},
+    {sec: '#g .alan:has([name=parca])', b: "Büyük raporlar", m: "Rapor bu boyutu aşarsa parcalar klasörüne bölümlere ayrılmış hâli de yazılır; tek seferde sınırlı metin kabul eden yapay zekâ araçları için."},
+    {sec: "#g .form-alt .btn.ana", b: "Kaydet", m: "Değişiklikleri kaydeder."},
+    {sec: ".t-yedek", b: "Önceki ayarlara dön", m: "Her kayıttan önce ayarlar yedeklenir. Bir araştırmayı yanlışlıkla sildiyseniz buradan geri alırsınız."},
+    {sec: ".t-kayit", b: "Kayıt dosyaları", m: "Bir sorun olursa bu klasördeki calisma.log dosyasını gönderin; ne olduğu oradan görülür."},
+  ],
+};
+const turAnahtar = () => SAYFA === "yeni" || SAYFA === "form" && PARAM?.tur !== "takip" ? "form" : SAYFA === "form" ? "takipform" : SAYFA;
+const turKey = k => k === "genel" ? "tur" : "tur:" + k;
+function turGordu(k) { try { return !!localStorage.getItem(turKey(k)); } catch { return true; } }
+function turOto() { try { return localStorage.getItem("tur_oto") !== "0"; } catch { return false; } }
+// Sayfaya ilk gelişte o sayfanın turu bir kez kendiliğinden açılır
+function turKendiliginden() {
+  if (!D || TURI >= 0 || !turOto() || turGordu(turAnahtar())) return;
+  const k = turAnahtar();
+  setTimeout(() => { if (TURI < 0 && turAnahtar() === k) turBaslat(k, true); }, 500);
+}
+let TUR = [], TURI = -1, TURK = "", TUROTO = false;
+function turBaslat(k, oto) {
+  TURK = typeof k === "string" ? k : turAnahtar(); TUROTO = oto === true;
+  TUR = (TURLAR[TURK] || TURLAR.genel).filter(a => !a.sec || $(a.sec));
+  TURI = 0; $("#tur").classList.add("gor"); turCiz();
+}
+function turBitir() {
+  TURI = -1; $("#tur").classList.remove("gor");
+  try { localStorage.setItem(turKey(TURK), "1"); } catch {}
+}
+function turKapat() { try { localStorage.setItem("tur_oto", "0"); } catch {} turBitir(); tost("Sayfa turları artık kendiliğinden açılmayacak. Sağ üstteki “?” ile istediğiniz zaman açabilirsiniz."); }
+function turGit(d) { const y = TURI + d; if (y < 0) return; if (y >= TUR.length) return turBitir(); TURI = y; turCiz(); }
+function turCiz() {
+  if (TURI < 0) return;
+  const a = TUR[TURI];
+  if (a.ac) a.ac();
+  const el = a.sec ? $(a.sec) : null, isik = $("#tur-isik"), kart = $("#tur-kart");
+  if (el && el.offsetParent !== null) {     // dar ekranda hedef görünür alanın dışında kalabilir
+    const q = el.getBoundingClientRect();
+    if (q.top < 0 || q.bottom > innerHeight) el.scrollIntoView({block: "center"});
+  }
+  const r = el && el.offsetParent !== null ? el.getBoundingClientRect() : null;
+  const son = TURI === TUR.length - 1;
+  kart.innerHTML = `<div class="ust-s">${ik("soru")}${TURK === "genel" ? "Tanıtım turu" : "Sayfa turu · " + esc(BASLIK[TURK] || {form: "Yeni araştırma", takipform: "Takip", rapor: "Rapor"}[TURK] || "")} · ${TURI + 1}/${TUR.length}</div><h3>${a.b}</h3><p>${a.m}</p>
+    <div class="ey"><div class="tur-nokta">${TUR.length <= 16 ? TUR.map((_, i) => `<i class="${i === TURI ? "on" : ""}"></i>`).join("") : ""}</div><span class="bos-a"></span>
+      ${TURI === 0 ? `<button class="btn sade k" onclick="turBitir()">Atla</button>` : `<button class="btn k" onclick="turGit(-1)">Geri</button>`}
+      ${a.son ? `<button class="btn ana k" onclick="turBitir();git('yeni')">${ik("artiyalin")}Yeni araştırma</button>`
+              : `<button class="btn ana k" onclick="turGit(1)">${TURI === 0 ? "Turu başlat" : son ? "Bitir" : "İleri"} ${TURI === 0 || !son ? ik("sag") : ""}</button>`}</div>
+    ${TURI === 0 && TUROTO ? `<div class="tur-kapat"><a href="#" onclick="turKapat();return false">Sayfa turları kendiliğinden açılmasın</a></div>` : ""}`;
+  const W = innerWidth, H = innerHeight, kw = Math.min(340, W - 32);
+  if (!r) {
+    isik.classList.add("yok");
+    kart.style.left = (W - kw) / 2 + "px"; kart.style.top = Math.max(16, H * 0.3) + "px";
+    return;
+  }
+  isik.classList.remove("yok");
+  const p = 6;
+  Object.assign(isik.style, {left: r.left - p + "px", top: r.top - p + "px", width: r.width + 2 * p + "px", height: r.height + 2 * p + "px"});
+  const kh = kart.offsetHeight || 180;
+  let x, y;
+  if (r.right + 16 + kw <= W && r.width < W / 2) { x = r.right + 16; y = r.top + r.height / 2 - kh / 2; }   // sağına
+  else if (r.left - 16 - kw >= 0 && r.width < W / 2) { x = r.left - 16 - kw; y = r.top + r.height / 2 - kh / 2; }   // soluna
+  else { x = Math.min(Math.max(16, r.left + r.width / 2 - kw / 2), W - kw - 16); y = r.bottom + 14 + kh <= H ? r.bottom + 14 : r.top - kh - 14; }  // altına / üstüne
+  kart.style.left = x + "px"; kart.style.top = Math.min(Math.max(16, y), H - kh - 16) + "px";
+}
+$("#yardim").onclick = () => turBaslat();
+addEventListener("resize", turCiz);
+addEventListener("scroll", turCiz, true);
+document.addEventListener("keydown", e => {
+  if (TURI < 0) return;
+  if (e.key === "Escape") turBitir();
+  else if (e.key === "ArrowRight") turGit(1);
+  else if (e.key === "ArrowLeft") turGit(-1);
+});
+
+/* ---------- küçük sürprizler ---------- */
+// Logoya art arda 5 kez tıklanınca teşekkür kartı + konfeti; ↑↑↓↓←→←→BA ile birkaç saniyelik "hacker modu".
+// Yalnızca bilerek yapılınca çıkar, hiçbir veriye dokunmaz; tıklama ya da Esc kapatır.
+const SAKIN = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let SURPRIZ_Z = 0;
+function surprizKapat() { cancelAnimationFrame(SURPRIZ_Z); clearTimeout(surprizKapat.z); const s = $("#surpriz"); s.className = "surpriz"; s.innerHTML = ""; }
+function tuval() { const c = document.createElement("canvas"), d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; const x = c.getContext("2d"); x.scale(d, d); return [c, x]; }
+function tesekkur() {
+  yumurtaBul("logo");
+  const rp = SON ? SON.arastirma : [], yorum = rp.reduce((t, r) => t + (r.ozet.yorum || 0), 0), konu = rp.reduce((t, r) => t + (r.ozet.konu || 0), 0);
+  const dk = Math.round(yorum * 12 / 60);     // yorum başına ~12 saniye okuma
+  const zaman = dk >= 120 ? `${Math.round(dk / 60)} saat` : `${Math.max(dk, 1)} dakika`;
+  const s = $("#surpriz"); s.className = "surpriz gor";
+  s.innerHTML = `<div class="kart modal"><div class="em">🎉</div><h3>Gizli köşeyi buldunuz!</h3>
+    <p>Bu programı kullandığınız için teşekkürler.</p>
+    <p>${yorum ? `Şu ana kadar <b>${sayi(konu)} konu</b> ve <b>${sayi(yorum)} yorum</b> toplandı. Bunları forumlarda tek tek açıp okumak yaklaşık <b>${zaman}</b> sürerdi. O vakit artık sizin ☕`
+      : "İlk raporunuz çıkınca burada size ne kadar zaman kazandırdığını da söyleyeceğim ☕"}</p>
+    <div class="imza">İyi araştırmalar dilerim 🙏 — geliştiriciden sevgiler</div>
+    <div class="ey" style="justify-content:center"><button class="btn ana" onclick="surprizKapat()">Ben de teşekkür ederim 😊</button></div></div>`;
+  if (SAKIN) return;
+  const [c, x] = tuval(); s.prepend(c);
+  const R = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899"];
+  const p = Array.from({length: 160}, () => ({x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .45, vx: (Math.random() - .5) * 15, vy: -Math.random() * 15 - 4,
+    r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: R[Math.random() * R.length | 0]}));
+  const bas = performance.now();
+  (function ciz(t) {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const q of p) { q.vy += .32; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.r += q.vr;
+      x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); x.restore(); }
+    if (t - bas < 4500) SURPRIZ_Z = requestAnimationFrame(ciz); else c.remove();
+  })(bas);
+}
+function hackerModu() {
+  yumurtaBul("konami");
+  const s = $("#surpriz"); s.className = "surpriz gor matrix";
+  s.innerHTML = `<div class="yazi"><span id="hk-b"></span><small id="hk-s"></small></div>`;
+  const yaz = (el, metin, hiz, sonra) => { let i = 0; const z = setInterval(() => { el.textContent = metin.slice(0, ++i); if (i >= metin.length) { clearInterval(z); sonra && sonra(); } }, hiz); };
+  yaz($("#hk-b"), "> ERİŞİM SAĞLANDI_", 70, () => setTimeout(() => yaz($("#hk-s"), "…şaka şaka. Sadece forum okuyoruz 😄", 40), 700));
+  surprizKapat.z = setTimeout(surprizKapat, 7500);
+  if (SAKIN) return;
+  const [c, x] = tuval(); s.prepend(c);
+  const H = "アイウエオカキクケコサシスセソ01ÇĞİÖŞÜ<>/{}#$", B = 16, kol = Math.ceil(innerWidth / B), y = Array.from({length: kol}, () => Math.random() * -60);
+  let son = 0;
+  (function ciz(t) {
+    if (t - son > 45) { son = t;
+      x.fillStyle = "rgba(0,0,0,.08)"; x.fillRect(0, 0, innerWidth, innerHeight); x.font = `${B - 2}px Consolas, monospace`;
+      y.forEach((v, i) => { x.fillStyle = Math.random() < .04 ? "#dcfce7" : "#22c55e"; x.fillText(H[Math.random() * H.length | 0], i * B, v * B);
+        y[i] = v * B > innerHeight && Math.random() > .975 ? 0 : v + 1; }); }
+    SURPRIZ_Z = requestAnimationFrame(ciz);
+  })(0);
+}
+function kahveMolasi() {
+  yumurtaBul("kahve");
+  const s = $("#surpriz"); s.className = "surpriz gor";
+  s.innerHTML = `<div class="kart modal"><div class="fincan"><i></i><i></i><i></i>☕</div><h3>Kahve molası</h3>
+    <p>Siz kahvenizi içerken program çalışmaya devam eder; uzun bir araştırma sürüyorsa <b>Etkinlik</b> sayfasından izleyebilirsiniz.</p>
+    <div class="imza">Afiyet olsun 🙂</div>
+    <div class="ey" style="justify-content:center"><button class="btn ana" onclick="surprizKapat()">Teşekkürler</button></div></div>`;
+  surprizKapat.z = setTimeout(surprizKapat, 9000);
+}
+function disko() {
+  yumurtaBul("disko");
+  tost("Karar veremediniz galiba 😄 Gece mi, gündüz mü?");
+  if (SAKIN) return;
+  document.documentElement.classList.add("disko");
+  setTimeout(() => document.documentElement.classList.remove("disko"), 3300);
+}
+function konfetiYagmuru(sure = 2600) {      // ekranı kapatmayan, tıklamayı engellemeyen kısa konfeti
+  if (SAKIN) return;
+  const [c, x] = tuval(); Object.assign(c.style, {position: "fixed", inset: 0, pointerEvents: "none", zIndex: 80}); document.body.append(c);
+  const R = ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#ec4899"];
+  const p = Array.from({length: 90}, () => ({x: Math.random() * innerWidth, y: -20 - Math.random() * 200, vy: 2 + Math.random() * 3, vx: (Math.random() - .5) * 2,
+    r: Math.random() * 6.28, vr: (Math.random() - .5) * .25, c: R[Math.random() * R.length | 0]}));
+  const bas = performance.now();
+  (function ciz(t) {
+    x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const q of p) { q.y += q.vy; q.x += q.vx; q.r += q.vr; x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.fillRect(-4, -2.5, 8, 5); x.restore(); }
+    if (t - bas < sure) requestAnimationFrame(ciz); else c.remove();
+  })(bas);
+}
+// Sürpriz sayacı: bulunanlar tarayıcıda saklanır, Genel bakış'ın köşesinde birikir
+const YUMURTA = [
+  {id: "logo", em: "🎉", ad: "Teşekkür köşesi", ip: "Sol üstteki logo biraz ilgi bekliyor…"},
+  {id: "konami", em: "💻", ad: "Hacker modu", ip: "Eski oyuncular bu tuşları bilir: ↑ ↑ …"},
+  {id: "kahve", em: "☕", ad: "Kahve molası", ip: "Klavyeden sevdiğiniz bir içeceğin adını yazın."},
+  {id: "disko", em: "🌗", ad: "Disko", ip: "Gece mi gündüz mü? Karar verememek de bir seçenek."},
+  {id: "gece", em: "🌙", ad: "Gece kuşu", ip: "Programı çok geç bir saatte açın."},
+  {id: "kilometre", em: "🎯", ad: "Kilometre taşı", ip: "Bol bol yorum toplayın."}];
+function bulunanlar() { try { return JSON.parse(localStorage.getItem("yumurta") || "[]"); } catch { return []; } }
+function yumurtaRozet(yeni) {
+  return `<button id="yumurta" class="btn yumurta${yeni ? " parla" : ""}" onclick="yumurtaListe()" title="Programda saklı küçük sürprizler">🥚 ${bulunanlar().length}/${YUMURTA.length} sürpriz</button>`;
+}
+function yumurtaBul(id) {
+  const b = bulunanlar(); if (b.includes(id)) return;
+  b.push(id); try { localStorage.setItem("yumurta", JSON.stringify(b)); } catch {}
+  const e = $("#yumurta"); if (e) e.outerHTML = yumurtaRozet(true);
+}
+function yumurtaListe() {
+  const b = bulunanlar(), s = $("#surpriz"); s.className = "surpriz gor";
+  s.innerHTML = `<div class="kart modal"><div class="em">🥚</div><h3>Sürpriz avı · ${b.length}/${YUMURTA.length}</h3>
+    <p>${b.length === YUMURTA.length ? "Hepsini buldunuz, tebrikler! 🏆" : "Programın içine birkaç küçük sürpriz saklandı. Bulduklarınız burada birikir."}</p>
+    <ul class="yliste">${YUMURTA.map(y => b.includes(y.id) ? `<li><span class="ye">${y.em}</span><div><b>${esc(y.ad)}</b><small>Bulundu</small></div></li>`
+      : `<li class="kapali"><span class="ye">🔒</span><div><b>???</b><small>İpucu: ${esc(y.ip)}</small></div></li>`).join("")}</ul>
+    <div class="ey" style="justify-content:center"><button class="btn ana" onclick="surprizKapat()">Kapat</button></div></div>`;
+}
+// Gece yarısı ziyareti ve yorum kilometre taşları: açılışta bir kez, ekranı kapatmadan
+function acilisSurprizleri() {
+  if (acilisSurprizleri.oldu || !SON) return; acilisSurprizleri.oldu = true;
+  const oku = k => { try { return localStorage.getItem(k); } catch { return null; } }, yaz = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const yorum = SON.arastirma.reduce((t, r) => t + (r.ozet.yorum || 0), 0);
+  const tas = [100000, 10000, 1000].find(e => yorum >= e);
+  if (tas && Number(oku("kilometre") || 0) < tas) {
+    yaz("kilometre", tas);
+    setTimeout(() => { tost(`🎯 Tebrikler! Bu programla toplam ${sayi(tas)} yorumu geçtiniz.`); konfetiYagmuru(); yumurtaBul("kilometre"); }, 1200);
+    return;
+  }
+  const s = new Date(), gun = s.toDateString();
+  if (s.getHours() < 5 && oku("gece") !== gun) {
+    yaz("gece", gun);
+    setTimeout(() => { tost("🌙 Geç oldu. Araştırma çalışırken biraz gözlerinizi dinlendirin."); yumurtaBul("gece"); }, 1200);
+  }
+}
+let LOGO_N = 0, LOGO_Z = 0, KONAMI = 0, YAZI = "", TEMA_N = 0, TEMA_Z = 0;
+$(".marka .lg").addEventListener("click", () => { const t = Date.now(); LOGO_N = t - LOGO_Z < 700 ? LOGO_N + 1 : 1; LOGO_Z = t; if (LOGO_N >= 5) { LOGO_N = 0; tesekkur(); } });
+$("#surpriz").addEventListener("click", e => { if (e.target.id === "surpriz" || $("#surpriz").classList.contains("matrix")) surprizKapat(); });
+document.addEventListener("keydown", e => {
+  if ($("#surpriz").classList.contains("gor")) { if (e.key === "Escape") surprizKapat(); return; }
+  if (TURI >= 0 || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { KONAMI = 0; return; }
+  const DIZI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  KONAMI = e.key.toLowerCase() === DIZI[KONAMI].toLowerCase() ? KONAMI + 1 : e.key === "ArrowUp" ? (KONAMI >= 2 ? 2 : 1) : 0;
+  if (KONAMI === DIZI.length) { KONAMI = 0; hackerModu(); }
+  if (e.key.length === 1) { YAZI = (YAZI + e.key.toLocaleLowerCase("tr")).slice(-5); if (YAZI === "kahve") { YAZI = ""; kahveMolasi(); } }
+});
+
+/* ---------- başlangıç ---------- */
+$("#tema").onclick = () => { const y = document.documentElement.dataset.tema === "acik" ? "" : "acik"; document.documentElement.dataset.tema = y; try { localStorage.setItem("tema", y); } catch {}
+  const t = Date.now(); TEMA_N = t - TEMA_Z < 900 ? TEMA_N + 1 : 1; TEMA_Z = t; if (TEMA_N >= 7) { TEMA_N = 0; disko(); } };
+try { document.documentElement.dataset.tema = localStorage.getItem("tema") || ""; } catch {}
+$("#kapat").onclick = async () => {
+  if (IS.calisiyor) return tost("Bir iş sürüyor; bitince kapatabilirsiniz.", true);
+  if (!await onay("Program kapatılsın mı?", "Panel kapanır. Otomatik takip kuruluysa arka planda çalışmaya devam eder.", "Kapat")) return;
+  try { await api("/api/kapat", {}); } catch {}
+  setTimeout(() => kopuk(true), 800);
+};
+ikonla();
+git("genel");
+yukle();
+logCek();
+setInterval(logCek, 2000);
+// Form kutularında Enter formu göndermesin (tarayıcı ilk düğmeye, "Vazgeç"e basılmış sayıyordu); etiket kutuları Enter'ı kendisi işler
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.form && e.target.tagName !== "TEXTAREA") e.preventDefault(); });
+// Geçen süre her saniye ilerler (site beklemesinde yeni satır gelmese de program donmuş görünmesin)
+setInterval(() => document.querySelectorAll("[data-bas]").forEach(e => { e.textContent = sure(Math.max(0, Math.round(Date.now() / 1000 - e.dataset.bas))); }), 1000);
+</script>
+</body>
+</html>
